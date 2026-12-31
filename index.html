@@ -634,7 +634,7 @@ const cam=new T.PerspectiveCamera(42,1,.08,420),ctl=new OrbitControls(cam,canvas
 let n=0,fly=null,labs=[],plan='B',mo=true,zf=1,toi=false;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 ctl.touches.TWO=T.TOUCH.DOLLY_PAN;
 // chạm khi camera đang bay thì dừng bay và xoay ngay; ngón đầu tiên chạm xuống thì bỏ các ngón cũ bị kẹt
-canvas.parentElement.addEventListener('pointerdown',e=>{if(e.target!==canvas)return;if(e.isPrimary&&ctl._pointers.length){ctl._pointers.length=0;ctl._pointerPositions={};ctl.state=-1}if(fly){const f=fly;fly=null;f.end()}},true);
+canvas.parentElement.addEventListener('pointerdown',e=>{if(e.target!==canvas)return;if(cur.room||walk)ctl.rotateSpeed=e.pointerType=='touch'?-.45:.45;/* chuột: kéo trái nhìn trái; cảm ứng: cảnh đi theo ngón tay */if(e.isPrimary&&ctl._pointers.length){ctl._pointers.length=0;ctl._pointerPositions={};ctl.state=-1}if(fly){const f=fly;fly=null;f.end()}},true);
 const dirty=()=>{n=0};
 // trong phòng: chụm hai ngón (hoặc lăn chuột) đổi góc ống kính để phóng to thu nhỏ
 const zoomRoom=z=>{const b=W<Hh?82:66;zf=Math.min(95/b,Math.max(22/b,z));cam.fov=b*zf;cam.updateProjectionMatrix();dirty()},tp=new Map();let pinch=null;
