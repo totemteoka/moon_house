@@ -46,7 +46,7 @@ button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:va
 <label id="dt"><input type="checkbox" id="dt-in" autocomplete="off">Diện tích</label>
 <div id="wait">Đang dựng mô hình 3D…</div>
 </main>
-<footer><div id="info" aria-live="polite"></div><div id="opt" class="opt" role="group" aria-label="Phương án phòng con" hidden><button id="opt-B" data-o="B">Hai phòng song song</button><button id="opt-A" data-o="A">Phòng trước, phòng sau</button></div><div id="cua" class="opt" role="group" aria-label="Cửa bếp" hidden><button id="cua-mo">Mở cửa bếp</button><button id="cua-dong">Đóng cửa bếp</button></div><nav id="nav" aria-label="Góc nhìn"></nav></footer>
+<footer><div id="info" aria-live="polite"></div><div id="opt" class="opt" role="group" aria-label="Phương án phòng con" hidden><button id="opt-B" data-o="B">Hai phòng song song</button><button id="opt-A" data-o="A">Phòng trước, phòng sau</button></div><div id="cua" class="opt" role="group" aria-label="Cửa bếp" hidden><button id="cua-mo">Mở cửa bếp</button><button id="cua-dong">Đóng cửa bếp</button></div><div id="tong" class="opt" role="group" aria-label="Tông màu phòng master" hidden><button id="tong-sang">Sáng gỗ</button><button id="tong-toi">Tối ghi</button></div><nav id="nav" aria-label="Góc nhìn"></nav></footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as T from 'three';
@@ -134,18 +134,23 @@ for(const k of ['glass','frost','gio'])m[k].userData.noShadow=true;
 for(const k of ['glass','frost','mirror'])m[k].onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.directSpecular=vec3(0.);')};
 for(const k of ['land','walk'])m[k].onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_begin>',T.ShaderChunk.lights_fragment_begin.replaceAll('NUM_POINT_LIGHTS','0'))};
 
+const dark={ // tông tối ghi của phòng master
+ wood:M({map:wood([24,7,19],3,8,1.0),roughness:.55}),oak:M({map:wood([24,8,20],2,3,1.4,false),roughness:.5}),walnut:M({map:wood([24,8,15],2,3,1.4,false),roughness:.5}),
+ floorW:M({map:wood([26,12,30],5,8,1.2),roughness:.5}),cab:M({color:'#4a4b4e',roughness:.5}),linen:M({color:'#c9c8c5',roughness:1,bumpMap:weave,bumpScale:.5}),
+ sage:M({color:'#55585d',roughness:1,bumpMap:weave,bumpScale:1}),rug:M({color:'#77777a',roughness:1,bumpMap:weave,bumpScale:2}),curtain:M({color:'#6c6d70',roughness:1,side:T.DoubleSide}),terra:M({color:'#3a3b3e',roughness:.8})};
+m.ghi=M({color:'#67686b',roughness:.9,bumpMap:grain,bumpScale:.4});
 /* ---------- Gom khối theo nhóm + vật liệu ---------- */
 const scene=new T.Scene(),house=new T.Group();house.position.z=HZ;scene.add(house);
-const G={};for(const k of ['f1lo','f1hi','cap1','slab2','f2lo','f2hi','cap2','f2Alo','f2Ahi','cap2A','f2Blo','f2Bhi','cap2B','roof','f3lo','f3hi','cap3','r3','ac1','ac2','ac2A','ac2B','gio1','gio2','gio2A','gio2B','dOlo','dOhi','dClo','dChi']){G[k]=new T.Group();house.add(G[k])}
+const G={};for(const k of ['f1lo','f1hi','cap1','slab2','f2lo','f2hi','cap2','f2Alo','f2Ahi','cap2A','f2Blo','f2Bhi','cap2B','roof','mdlo','mdhi','f3lo','f3hi','cap3','r3','ac1','ac2','ac2A','ac2B','gio1','gio2','gio2A','gio2B','dOlo','dOhi','dClo','dChi']){G[k]=new T.Group();house.add(G[k])}
 G.site=new T.Group();scene.add(G.site);G.dims=new T.Group();scene.add(G.dims);
-const batch=new Map();
+let TAG='';const batch=new Map(),toned=[];// TAG='M': khối thuộc phòng master, đổi vật liệu theo tông màu
 function add(g,mat,geo,mx){if(mx)geo.applyMatrix4(mx);if(geo.index)geo=geo.toNonIndexed();
   const p=geo.attributes.position,n=geo.attributes.normal,uv=new Float32Array(p.count*2);
   for(let i=0;i<p.count;i+=3){const a=Math.abs(n.getX(i)+n.getX(i+1)+n.getX(i+2)),b=Math.abs(n.getY(i)+n.getY(i+1)+n.getY(i+2)),c=Math.abs(n.getZ(i)+n.getZ(i+1)+n.getZ(i+2));
     for(let k=i;k<i+3;k++){const x=p.getX(k),y=p.getY(k),z=p.getZ(k);uv[2*k]=b>=a&&b>=c?x:a>c?z:x;uv[2*k+1]=b>=a&&b>=c?z:y}}
   const o=new T.BufferGeometry();o.setAttribute('position',p);o.setAttribute('normal',n);o.setAttribute('uv',new T.BufferAttribute(uv,2));
-  const key=g+'|'+mat;(batch.get(key)??batch.set(key,[]).get(key)).push(o)}
-function flush(){for(const [k,l] of batch){const [g,mat]=k.split('|'),me=new T.Mesh(mergeGeometries(l),m[mat]);me.castShadow=!m[mat].userData.noShadow;me.receiveShadow=true;G[g].add(me)}batch.clear()}
+  const key=g+'|'+mat+'|'+TAG;(batch.get(key)??batch.set(key,[]).get(key)).push(o)}
+function flush(){for(const [k,l] of batch){const [g,mat,tg]=k.split('|'),me=new T.Mesh(mergeGeometries(l),m[mat]);me.castShadow=!m[mat].userData.noShadow;me.receiveShadow=true;G[g].add(me);if(tg&&dark[mat])toned.push([me,mat])}batch.clear()}
 const tr=(x,y,z,rx=0,ry=0,rz=0)=>new T.Matrix4().makeRotationFromEuler(new T.Euler(rx,ry,rz)).setPosition(x,y,z);
 /* B: hộp theo hai góc; RB: hộp bo góc; C: trụ; S: cầu */
 const B=(g,mat,x0,y0,z0,x1,y1,z1)=>add(g,mat,new T.BoxGeometry(x1-x0,y1-y0,z1-z0),tr((x0+x1)/2,(y0+y1)/2,(z0+z1)/2));
@@ -326,7 +331,7 @@ function basin(g,x0,y,z0,x1,z1,side){B(g,'oak',x0,y+.42,z0,x1,y+.78,z1);B(g,'sto
 
 /* ================= SÀN TẦNG 2 (chừa giếng trời và ô thang) ================= */
 for(const [mt,y0,y1] of [['conc',3.46,3.585],['ceil',3.45,3.46]])for(const [x0,z0,x1,z1] of [[0,-2.,5,5],[0,5,3.85,7.3],[2.75,7.3,3.85,9],[3.85,8,5,9],[0,9,5,14.8],[4.8,5,5,8],[0,7.3,.2,9]])B('slab2',mt,x0,y0,z0,x1,y1,z1);
-for(const [mt,x0,z0,x1,z1] of [['floorW',.2,-.7,4.8,2.9],['floorW',2.2,2.9,4.8,5],['wet',.2,2.9,2.2,5],['wet',.2,5,2.7,7.3],['floorW',2.7,5,3.85,9],['floorW',3.85,8,4.8,9],['floorW',.2,9,4.8,14.6],['deck',.2,-2.,4.8,-.7]])B('slab2',mt,x0,3.585,z0,x1,Y2,z1);
+for(const [mt,x0,z0,x1,z1] of [['floorW',.2,-.7,4.8,2.9],['floorW',2.2,2.9,4.8,5],['wet',.2,2.9,2.2,5],['wet',.2,5,2.7,7.3],['floorW',2.7,5,3.85,9],['floorW',3.85,8,4.8,9],['floorW',.2,9,4.8,14.6],['deck',.2,-2.,4.8,-.7]]){TAG=z0==-.7?'M':'';B('slab2',mt,x0,3.585,z0,x1,Y2,z1);TAG=''}
 // trần gỗ mái hiên + đèn âm
 B('slab2','wood',0,3.42,-2.,5,3.45,0);for(const x of [1,2.5,4])C('slab2','lamp',x,3.412,-1,.01,.05);
 // cạnh ô thang, giếng trời
@@ -374,7 +379,11 @@ function bed(g,x0,y,z0,x1,z1,mt,head){ // head: 'x' đầu giường ở x0, 'z'
   RB(g,'oak',x0,y+.08,z0,x1,y+.3,z1,.03);RB(g,'linen',x0+.03,y+.28,z0+.03,x1-.03,y+.52,z1-.03,.07);
   if(head=='x'){RB(g,'sage',x0-.04,y+.1,z0-.1,x0+.08,y+1.1,z1+.1,.04);RB(g,mt,x0+.75,y+.3,z0-.02,x1+.02,y+.56,z1+.02,.06);RB(g,'linen',x0+.62,y+.32,z0-.02,x0+.86,y+.575,z1+.02,.05);const c=(z0+z1)/2,w=(z1-z0)/2-.1;for(const s of [-1,1])add(g,'linen',new RoundedBoxGeometry(.4,.16,w,4,.075),tr(x0+.34,y+.6,c+s*(w/2+.03),0,0,.3))}
   else{RB(g,'oak',x0-.02,y+.08,z1-.06,x1+.02,y+.95,z1,.02);RB(g,mt,x0-.01,y+.3,z0-.01,x1+.01,y+.56,z1-.7,.06);add(g,'linen',new RoundedBoxGeometry(x1-x0-.3,.16,.4,4,.075),tr((x0+x1)/2,y+.6,z1-.33,-.3))}}
-{const g='f2lo',y=Y2;B(g,'rug',1.2,y,-.25,3.0,y+.012,2.2);bed(g,.27,y,.1,2.3,1.9,'linen','x');RB(g,'sage',1.75,y+.33,.06,2.35,y+.585,1.94,.05);
+// lớp sơn ghi, nẹp đồng và đèn hắt, chỉ hiện ở tông tối
+{const p=(mt,x0,y0,z0,x1,y1,z1)=>{for(const [g,a,b] of [['mdlo',y0,Math.min(y1,CUT)],['mdhi',Math.max(y0,CUT),y1]])if(b-a>.001)B(g,mt,x0,Y2+a,z0,x1,Y2+b,z1)};
+ p('ghi',4.784,0,-.69,4.793,3.1,2.8);p('ghi',.2,0,2.791,2.852,3.1,2.801);p('ghi',3.748,0,2.791,4.79,3.1,2.801);p('ghi',2.852,2.198,2.791,3.748,3.1,2.801);p('ghi',.207,2.6,-.69,.214,3.1,2.8);
+ for(const z of [-.12,2.0])p('brass',.224,0,z,.229,2.6,z+.012);p('lamp',.21,2.602,-.58,.24,2.614,2.76)}
+{TAG='M';const g='f2lo',y=Y2;B(g,'rug',1.2,y,-.25,3.0,y+.012,2.2);bed(g,.27,y,.1,2.3,1.9,'linen','x');RB(g,'sage',1.75,y+.33,.06,2.35,y+.585,1.94,.05);
  for(const z of [-.42,2.08]){B(g,'walnut',.22,y+.2,z,.62,y+.5,z+.42);C(g,'brass',.4,y+.5,z+.21,.18,.02);C(g,'lamp',.4,y+.66,z+.21,.18,.13,.09)}
  BS(2,'wood',.209,0,-.6,.225,2.6,2.78);
  B(g,'oak',4.38,y+.35,.1,4.79,y+.6,1.9);B(g,'screen',4.74,y+.95,.35,4.78,y+1.65,1.65);
@@ -385,14 +394,15 @@ function bed(g,x0,y,z0,x1,z1,mt,head){ // head: 'x' đầu giường ở x0, 'z'
  add(g,'lamp',new T.CylinderGeometry(.31,.31,.015,56),tr(4.32,y+1.27,2.782,Math.PI/2));add(g,'mirror',new T.CylinderGeometry(.285,.285,.02,56),tr(4.32,y+1.27,2.775,Math.PI/2));
  C(g,'sage',4.32,y+.4,2.1,.08,.19,.19,36);C(g,'linen',4.32,y+.34,2.1,.06,.185,.185,36);for(let i=0;i<4;i++)C(g,'brass',4.32+Math.cos(i*1.571+.785)*.13,y,2.1+Math.sin(i*1.571+.785)*.13,.34,.01);
  C(g,'terra',4.0,y+.76,2.62,.11,.035,.028);C(g,'ceramic',4.09,y+.76,2.67,.07,.03,.03);C(g,'brass',4.1,y+.76,2.56,.05,.018,.018);C(g,'rust',4.6,y+.76,2.66,.09,.022,.022);RB(g,'linen',4.52,y+.76,2.5,4.7,y+.81,2.6,.01);
- // ban công: hai ghế thư giãn quay vào nhau, bàn trà
+ TAG='';// ban công: hai ghế thư giãn quay vào nhau, bàn trà
  for(const [cx,a] of [[.6,Math.PI/2],[1.98,-Math.PI/2]]){const mx=tr(cx,y,-1.33,0,a),q=(mt,w,h,d,px,py,pz,rx=0,e=.03)=>add(g,mt,new RoundedBoxGeometry(w,h,d,3,e),tr(px,py,pz,rx).premultiply(mx));
   q('linen',.5,.11,.5,0,.37,.02,0,.045);q('linen',.5,.44,.1,0,.63,-.22,-.16,.045);q('mustard',.34,.26,.1,0,.57,-.12,-.2,.045);q('walnut',.58,.035,.54,0,.3,0,0,.012);
   for(const u of [-.28,.28]){q('walnut',.04,.035,.52,u,.56,.0,0,.012);for(const v of [-.24,.24])q('walnut',.035,.56,.035,u,.28,v,0,.01)}}
  C(g,'oak',1.29,y+.42,-1.33,.03,.21,.21,40);C(g,'metal',1.29,y,-1.33,.42,.016);C(g,'metal',1.29,y,-1.33,.015,.15,.15,30);C(g,'ceramic',1.23,y+.45,-1.38,.1,.055,.04);for(const [x,z] of [[1.38,-1.3],[1.25,-1.24]])C(g,'ceramic',x,y+.45,z,.05,.028,.02);
- pot(g,4.55,y,-.38,.15,.3,'terra');fronds(g,4.55,y+.3,-.38,18,.8,.15,.3,1.1);
+ TAG='M';pot(g,4.55,y,-.38,.15,.3,'terra');fronds(g,4.55,y+.3,-.38,18,.8,.15,.3,1.1);
  for(const [a,b] of [[.23,.75],[4.2,4.78]])for(let i=0;i<10;i++)BS(2,'curtain',a+(b-a)*i/10,.02,-.62+(i%2)*.03,a+(b-a)*(i+1)/10,2.95,-.58+(i%2)*.03);
  C('f2hi','lamp',2.6,y+3.0,1.0,.07,.28,.28,40);
+ TAG='';
  // thay đồ: tủ mở hai bên
  const rack=(x0,x1,z0,z1,face)=>{const back=face<0?x1-.02:x0;B(g,'walnut',back,y,z0,back+.02,y+2.4,z1);for(const z of [z0,z1-.03])B(g,'oak',x0,y,z,x1,y+2.4,z+.03);for(const h of [.05,.45,2.05,2.37])B(g,'oak',x0,y+h,z0,x1,y+h+.03,z1);const cx=(x0+x1)/2;add(g,'brass',new T.CylinderGeometry(.012,.012,z1-z0,8),tr(cx,y+1.92,(z0+z1)/2,Math.PI/2));
   const ms=['linen','blue','rust','sage','cab','mustard','black'];for(let z=z0+.1;z<z1-.08;z+=.065)if(R()>.12)RB(g,ms[R()*7|0],cx-.2,y+1.9-rr(.75,1.25),z,cx+.2,y+1.86,z+.035,.015);for(let z=z0+.08;z<z1-.3;z+=.36)RB(g,R()<.5?'rug':'cab',cx-.18,y+.12,z,cx+.18,y+.36,z+.3,.02);B(g,'lamp',cx-.01,y+2.035,z0+.05,cx+.01,y+2.045,z1-.05)};
@@ -587,7 +597,7 @@ const LB={
 
 /* ---------- Điều khiển, đổi góc nhìn ---------- */
 const cam=new T.PerspectiveCamera(42,1,.08,420),ctl=new OrbitControls(cam,canvas);ctl.enableDamping=true;ctl.dampingFactor=.12;
-let n=0,fly=null,labs=[],plan='B',mo=true,zf=1;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let n=0,fly=null,labs=[],plan='B',mo=true,zf=1,toi=false;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 ctl.touches.TWO=T.TOUCH.DOLLY_PAN;
 // chạm khi camera đang bay thì dừng bay và xoay ngay; ngón đầu tiên chạm xuống thì bỏ các ngón cũ bị kẹt
 canvas.parentElement.addEventListener('pointerdown',e=>{if(e.target!==canvas)return;if(e.isPrimary&&ctl._pointers.length){ctl._pointers.length=0;ctl._pointerPositions={};ctl.state=-1}if(fly){const f=fly;fly=null;f.end()}},true);
@@ -601,7 +611,7 @@ for(const k of ['pointerup','pointercancel'])canvas.addEventListener(k,e=>{tp.de
 for(const k of ['gesturestart','gesturechange'])document.addEventListener(k,e=>{if(canvas.parentElement.contains(e.target))e.preventDefault()},{passive:false});ctl.addEventListener('change',dirty);
 function labels(k,dh){$('labels').replaceChildren();labs=(k?[...LB[dh?'h'+k:k].map(l=>[...l]),...(k=='f2'?LB[dh?'h'+plan:plan]:[]),...LB.d.map(l=>[...l,null])]:[]).map(([x,y,z,a,b])=>{const e=document.createElement('div');if(b===null){e.className='dim';e.textContent=a}else{const s=document.createElement('b');s.textContent=a;const q=document.createElement('span');q.textContent=b;if(b.includes('m²'))q.className='m2';e.append(s,q)}$('labels').append(e);return{e,v:new T.Vector3(x,y,z)}})}
 function show(id,jump){const v0=V.find(q=>q&&q.id===id)||V[0],v=plan=='A'&&v0.A?{...v0,...v0.A}:v0,was=cur;cur=v;if(was!==v&&was?.id!==v.id)zf=1;const f1=v.m=='f1',f2=v.m=='f2',f3=v.m=='f3',on=(k,b)=>G[k].visible=!!b;
- on('f1hi',!f1);on('cap1',f1);on('slab2',!f1);on('f2lo',!f1);on('f2hi',!f1&&!f2);on('cap2',f2);for(const k of 'AB'){const s=k==plan;on('f2'+k+'lo',!f1&&s);on('f2'+k+'hi',!f1&&!f2&&s);on('cap2'+k,f2&&s);$('opt-'+k).setAttribute('aria-pressed',s)}$('opt').hidden=!['tang-2','dh-2','con-1','con-2','vuon-sau'].includes(v.id);on('roof',!f1&&!f2);on('f3lo',!f1&&!f2);on('f3hi',!f1&&!f2&&!f3);on('r3',!f1&&!f2&&!f3);on('cap3',f3);on('ac1',!f1&&!f2||v.dh&&f1);on('ac2',!f1&&(!f2||v.dh));on('gio1',!!v.dh&&f1);on('gio2',!!v.dh&&f2);for(const k of 'AB'){on('ac2'+k,!f1&&(!f2||v.dh)&&k==plan);on('gio2'+k,!!v.dh&&f2&&k==plan)}on('dOlo',mo);on('dClo',!mo);on('dOhi',mo&&!f1);on('dChi',!mo&&!f1);$('cua').hidden=!['vach-bep','gieng-troi','tang-1'].includes(v.id);$('cua-mo').setAttribute('aria-pressed',mo);$('cua-dong').setAttribute('aria-pressed',!mo);on('dims',f1||f2||f3);labels(f1||f2||f3?v.m:null,v.dh);
+ on('f1hi',!f1);on('cap1',f1);on('slab2',!f1);on('f2lo',!f1);on('mdlo',toi&&!f1);on('mdhi',toi&&!f1&&!f2);$('tong').hidden=!['master','trang-diem','ban-cong'].includes(v.id);$('tong-sang').setAttribute('aria-pressed',!toi);$('tong-toi').setAttribute('aria-pressed',toi);on('f2hi',!f1&&!f2);on('cap2',f2);for(const k of 'AB'){const s=k==plan;on('f2'+k+'lo',!f1&&s);on('f2'+k+'hi',!f1&&!f2&&s);on('cap2'+k,f2&&s);$('opt-'+k).setAttribute('aria-pressed',s)}$('opt').hidden=!['tang-2','dh-2','con-1','con-2','vuon-sau'].includes(v.id);on('roof',!f1&&!f2);on('f3lo',!f1&&!f2);on('f3hi',!f1&&!f2&&!f3);on('r3',!f1&&!f2&&!f3);on('cap3',f3);on('ac1',!f1&&!f2||v.dh&&f1);on('ac2',!f1&&(!f2||v.dh));on('gio1',!!v.dh&&f1);on('gio2',!!v.dh&&f2);for(const k of 'AB'){on('ac2'+k,!f1&&(!f2||v.dh)&&k==plan);on('gio2'+k,!!v.dh&&f2&&k==plan)}on('dOlo',mo);on('dClo',!mo);on('dOhi',mo&&!f1);on('dChi',!mo&&!f1);$('cua').hidden=!['vach-bep','gieng-troi','tang-1'].includes(v.id);$('cua-mo').setAttribute('aria-pressed',mo);$('cua-dong').setAttribute('aria-pressed',!mo);on('dims',f1||f2||f3);labels(f1||f2||f3?v.m:null,v.dh);
  const I=$('info');I.replaceChildren();for(const [t,s] of [['h2',v.n],['span',v.a],['p',v.t]]){const e=document.createElement(t);e.textContent=s;if(t=='span'&&s.includes('m²'))e.className='m2';I.append(e)}
  for(const b of $('nav').querySelectorAll('button')){const s=b.dataset.v===v.id;b.setAttribute('aria-pressed',s);if(s){const N=$('nav');N.scrollTo({left:b.offsetLeft-N.clientWidth/2+b.offsetWidth/2,behavior:jump||calm?'auto':'smooth'})}}
  light();size();
@@ -617,7 +627,10 @@ function show(id,jump){const v0=V.find(q=>q&&q.id===id)||V[0],v=plan=='A'&&v0.A?
 canvas.addEventListener('wheel',e=>{if(!cur.room)return;e.preventDefault();zoomRoom(zf*Math.exp(e.deltaY*.0006))},{passive:false});
 $('nav').innerHTML=V.map(v=>v?`<button id="v-${v.id}" data-v="${v.id}">${v.n}</button>`:'<i></i>').join('');
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.v);history.replaceState(null,'','#'+b.dataset.v)}});
-$('cua').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mo=b.id=='cua-mo';const p=cam.position.clone(),t=ctl.target.clone();show(cur.id,1);cam.position.copy(p);ctl.target.copy(t);ctl.update();dirty()}});
+// đổi lựa chọn mà giữ nguyên chỗ đang nhìn
+const stay=()=>{const p=cam.position.clone(),t=ctl.target.clone();show(cur.id,1);cam.position.copy(p);ctl.target.copy(t);ctl.update();dirty()};
+$('cua').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mo=b.id=='cua-mo';stay()}});
+$('tong').addEventListener('click',e=>{const b=e.target.closest('button');if(b){toi=b.id=='tong-toi';for(const [me,k] of toned)me.material=(toi?dark:m)[k];stay()}});
 $('dt-in').addEventListener('change',e=>document.body.classList.toggle('dt',e.target.checked));
 $('opt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){plan=b.dataset.o;show(cur.id)}});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
