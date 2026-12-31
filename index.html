@@ -318,7 +318,7 @@ B('f2lo','grey',2.1,Y2,-1.26,4.78,Y2+.38,-.98);
 {const a=[];for(let x=2.25;x<4.75;x+=.13)a.push(...blob(x,Y2+.5,-1.12,.2,70,.09,.27,.9));for(let i=0;i<650;i++){const x=rr(2.1,4.78),d=R();a.push({x,y:Y2+.25-d*rr(.1,1),z:-1.45-rr(0,.08),rx:rr(.6,1.4),ry:R()*6.28,sx:rr(.05,.09),h:rr(.23,.29),s:.45,l:rr(.16,.32)})}inst('f2lo',leafG,a)}
 // mặt sau
 for(const [v,os] of [['A',[[1.6,4.1]]],['B',[[.45,2.2],[2.8,4.55]]]]){VAR=v;wall(2,'x',14.6,.2,.2,4.8,os.map(o=>[...o,0,2.45]),'white');for(const [a,b] of os)win(2,'x',14.7,a,b,0,2.45,v=='A'?3:2)}
-VAR='B';for(let z=14.86;z<15.8;z+=.1)BS(2,'lam',2.47,0,z,2.53,1.9,z+.05);BS(2,'metal',2.46,1.9,14.8,2.54,1.94,15.82);VAR='';
+VAR='';
 B('slab2','conc',0,3.42,14.8,5,3.56,15.9);B('slab2','deck',.04,3.56,14.8,4.96,3.585,15.86);B('slab2','white',0,3.36,15.86,5,3.64,15.95);for(const x of [0,4.95])B('slab2','white',x,3.36,14.82,x+.05,3.64,15.95);
 for(const x of [.1,4.8])BS(1,'metal',x,-.04,15.72,x+.1,3.1,15.82);
 B('f2lo','metal',.03,Y2+1.02,15.88,4.97,Y2+1.06,15.93);B('f2lo','glass',.03,Y2+.05,15.9,4.97,Y2+1.02,15.912);for(const x of [.03,4.93]){B('f2lo','metal',x,Y2+1.02,14.8,x+.04,Y2+1.06,15.9);B('f2lo','glass',x+.015,Y2+.05,14.8,x+.027,Y2+1.02,15.9);B('f2lo','metal',x,Y2,15.88,x+.04,Y2+1.02,15.93)}
@@ -434,7 +434,7 @@ const V=[
  {id:'vuon-sau',n:'Vườn sau',a:'5×10 m = 50 m²',t:'Ban công tầng 2 sâu 1,1 m che bớt nắng cho sàn gỗ ăn ngoài trời. Có bãi cỏ, hai luống rau và cây bóng mát cuối đất.',m:'ext',p:[-5.2,7.2,35.5],l:[2.6,2.4,22.3]},
  0,
  {id:'tang-1',n:'Tầng 1',a:'5×14 m = 70 m²',t:'Khách ở trước, giếng trời giữa nhà, bếp ăn mở thẳng ra vườn. Thang nằm dọc một bên tường.',m:'f1',p:[-5,13,14],l:[2.3,0,14]},
- {id:'tang-2',n:'Tầng 2',a:'Khoảng 74 m² không tính ô trống',t:'Hai phòng con chia dọc, cả hai có cửa ra ban công nhìn xuống vườn. Khu master giữ nguyên phía trước.',A:{t:'Phòng con 1 sát vườn có ban công. Phòng con 2 ở giữa, cửa sổ mở vào giếng trời.'},m:'f2',p:[-4.8,16.6,13.6],l:[2.3,3.2,13.6]},
+ {id:'tang-2',n:'Tầng 2',a:'Khoảng 74 m² không tính ô trống',t:'Hai phòng con chia dọc, cả hai có cửa ra ban công chung nhìn xuống vườn. Khu master giữ nguyên phía trước.',A:{t:'Phòng con 1 sát vườn có ban công. Phòng con 2 ở giữa, cửa sổ mở vào giếng trời.'},m:'f2',p:[-4.8,16.6,13.6],l:[2.3,3.2,13.6]},
  0,
  {id:'khach',n:'Phòng khách',a:'4,6×4,8 m = 22 m²',t:'Cửa kính lùa 4 cánh nhìn ra sân, sofa và tivi đặt hai bên tường.',p:[3.55,1.75,11.75],l:[1.9,1.25,8],r:[2.4,8.9,1.6,1.3],y:Y1,i:11},
  {id:'bep',n:'Bếp và ăn',a:'4,6×4,7 m = 21,6 m²',t:'Bếp một dãy dài 3,8 m kể cả tủ lạnh, bàn 6 ghế, cửa lùa ra vườn.',p:[3.3,1.85,16.15],l:[2.4,1.15,19.6],r:[2.4,18.3,1.6,1.5],y:Y1,i:11},
