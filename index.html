@@ -252,11 +252,12 @@ wall(1,'x',7.2,.1,.2,2.75,[[.6,1.5,1.5,2.3]]);win(1,'x',7.25,.6,1.5,1.5,2.3,1,'f
 wall(1,'x',5,.012,.2,1.9,[],'wcwall');wall(1,'z',.208,.012,5,7.2,[],'wcwall');wall(1,'x',7.188,.012,.2,1.9,[[.6,1.5,1.5,2.3]],'wcwall');
 // kính giếng trời
 win(1,'z',2.72,7.3,9.05,0,3.12,2);win(1,'x',9.05,.2,2.75,0,3.12,2);
-// vách kính ngăn bếp với sảnh thang: ô thoáng cố định phía trên, một ô kính cố định và cửa mở 1 cánh vào phía bếp
+// vách kính ngăn bếp với sảnh thang: ô thoáng cố định phía trên, ô kính cố định trước tủ lạnh, cánh trượt nép vào sau ô kính đó
 win(1,'x',9.05,2.78,4.79,2.4,3.14,2);win(1,'x',9.05,3.8,4.79,0,2.4,1);BS(1,'metal',2.78,0,9.0,2.82,2.4,9.1);
-for(const [d,a] of [['dO',-1.45],['dC',0]]){const mx=tr(2.83,Y1,9.05,0,a),w=.96,q=(mt,x0,y0,z0,x1,y1,z1)=>{for(const [k,u,v] of [['lo',y0,Math.min(y1,CUT)],['hi',Math.max(y0,CUT),y1]])if(v-u>.001)add(d+k,mt,new T.BoxGeometry(x1-x0,v-u,z1-z0),tr((x0+x1)/2,(u+v)/2,(z0+z1)/2).premultiply(mx))};
- q('metal',0,.012,-.022,.055,2.39,.022);q('metal',w-.055,.012,-.022,w,2.39,.022);q('metal',.055,.012,-.022,w-.055,.09,.022);q('metal',.055,2.33,-.022,w-.055,2.39,.022);q('glass',.055,.09,-.005,w-.055,2.33,.005);
- for(const e of [-1,1]){const z=e*.06;q('brass',w-.037,.75,z-.01,w-.017,1.55,z+.01);for(const h of [.82,1.46])q('brass',w-.035,h,Math.min(0,z),w-.019,h+.016,Math.max(0,z))}}
+BS(1,'metal',2.78,2.4,9.1,4.79,2.47,9.17);BS(1,'metal',2.82,0,9.115,4.79,.008,9.145);
+for(const [d,x] of [['dO',3.775],['dC',2.8]]){const w=1.01,q=(mt,x0,y0,z0,x1,y1,z1)=>{for(const [k,u,v] of [['lo',y0,Math.min(y1,CUT)],['hi',Math.max(y0,CUT),y1]])if(v-u>.001)B(d+k,mt,x+x0,Y1+u,9.13+z0,x+x1,Y1+v,9.13+z1)};
+ q('metal',0,.012,-.022,.06,2.4,.022);q('metal',w-.045,.012,-.022,w,2.4,.022);q('metal',.06,.012,-.022,w-.045,.09,.022);q('metal',.06,2.34,-.022,w-.045,2.4,.022);q('glass',.06,.09,-.005,w-.045,2.34,.005);
+ for(const z of [-.025,.021])q('brass',.015,.9,z,.045,1.3,z+.004)}
 // máy hút mùi, ống thoát đi trong hộp kỹ thuật lên mái
 BS(1,'steel',4.2,1.41,10.62,4.79,1.49,11.28);BS(1,'black',4.24,1.402,10.68,4.75,1.41,11.22);BS(1,'inner',4.64,2.35,10.75,4.79,3.15,11.15);
 BS(2,'inner',4.64,0,10.75,4.79,H2,11.15,1);C('f3lo','steel',4.68,6.8,10.95,1.5,.08);C('f3hi','steel',4.68,8.3,10.95,1.75,.08);C('f3hi','steel',4.68,10.05,10.95,.1,.16,.05);
@@ -554,7 +555,7 @@ const V=[
  {id:'dan-loa',n:'Tivi và loa',a:'Tivi 65 inch',t:'Hai loa cột hai bên, loa trung tâm và ampli đặt trên kệ, hướng thẳng về sofa.',p:[1.45,1.6,9.55],l:[4.7,1.15,8.87],r:[2.4,8.9,1.6,1.3],y:Y1,i:11},
  {id:'gam-thang',n:'Tủ gầm thang',a:'Dài 3,6 m, cao dần tới 2,8 m',t:'Tủ vát tam giác khít theo dốc thang, 6 khoang cao dần: khoang thấp để giày, khoang cao để đồ dài và máy hút bụi.',p:[2.12,1.75,11.0],l:[3.7,1.45,13],r:[2.9,12.9,.4,1.3],y:Y1,i:9},
  {id:'bep',n:'Bếp và ăn',a:'4,6×4,7 m = 21,6 m²',t:'Bếp một dãy dài 3,8 m kể cả tủ lạnh, máy hút mùi thoát lên mái, bàn 6 ghế, cửa lùa ra vườn.',p:[3.3,1.85,16.35],l:[2.4,1.15,19.6],r:[2.4,18.3,1.6,1.5],y:Y1,i:11},
- {id:'vach-bep',n:'Vách ngăn bếp',a:'Rộng 2 m, kín tới trần',t:'Cửa kính mở 1 cánh rộng gần 1 m, mở vào phía bếp. Đóng lại khi nấu để mùi không theo ô thang lên tầng 2.',p:[3.3,1.75,12.6],l:[3.32,1.5,16.6],r:[3.2,15,.4,.6],y:Y1,i:7},
+ {id:'vach-bep',n:'Vách ngăn bếp',a:'Rộng 2 m, kín tới trần',t:'Cửa kính trượt 1 cánh, lối đi rộng gần 1 m, trượt gọn về phía tủ lạnh. Đóng lại khi nấu để mùi không theo ô thang lên tầng 2.',p:[3.3,1.75,12.6],l:[3.32,1.5,16.6],r:[3.2,15,.4,.6],y:Y1,i:7},
  {id:'gieng-troi',n:'Giếng trời',a:'2,55×1,7 m = 4,3 m²',t:'Lấy sáng cho thang và bếp, thông gió cho WC và phòng con. Phía bếp là kính cố định để mùi không lọt vào.',p:[3.5,1.75,18.3],l:[1.5,1.75,15.3],r:[2.6,17.4,.8,.8],y:Y1,i:6},
  {id:'master',n:'Phòng master',a:'4,6×3,45 m = 16 m², cả khu 25 m²',t:'Giường 1,8 m, bàn trang điểm cạnh cửa phòng thay đồ, cửa kính lùa ra ban công.',p:[4.3,5.3,9.2],l:[1.5,4.35,7.35],r:[2.6,8,1.5,1.1],y:Y2,i:10},
  {id:'trang-diem',n:'Bàn trang điểm',a:'0,92×0,4 m',t:'Đặt sát vách phòng thay đồ, gương tròn viền đèn, có hộc kéo và ghế đôn.',p:[2.7,5.15,7.35],l:[3.95,4.5,9.6],r:[2.6,8,1.5,1.1],y:Y2,i:10},
