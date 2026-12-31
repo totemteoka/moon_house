@@ -5,7 +5,7 @@ Demo nhà 3 tầng trên lô đất 5×31 m: xây 5×15 m, sân trước 6 m, v�
 - Kéo để xoay, cuộn để phóng to thu nhỏ.
 - Bấm "Đi bộ trong nhà" để tự đi qua các phòng và lên cầu thang: phím W A S D hoặc mũi tên, trên điện thoại dùng cần tròn.
 - Bóc từng tầng, vào từng phòng, đổi ngày và tối.
-- So sánh ba phương án bố trí phòng: master lớn với phòng ngủ sau ở tầng 2, phòng ngủ trước ở tầng 3 (mặc định), hai phòng con song song, hoặc phòng trước phòng sau.
+- So sánh bốn phương án bố trí phòng: master lớn với phòng ngủ sau ở tầng 2, phòng ngủ trước ở tầng 3 (mặc định), có phòng ngủ ở tầng 1 với giếng trời giữa thang, hai phòng con song song, hoặc phòng trước phòng sau.
 - So sánh hai mẫu mặt tiền: hoa giấy và vòm trắng.
 - Mở từng tầng rồi bấm vào tên phòng để vào xem phòng đó, kéo để nhìn quanh.
 
