@@ -1,12 +1,12 @@
 # Nhà phố 5×31 m, mô hình 3D
 
-Demo nhà 2 tầng 1 tum trên lô đất 5×31 m: xây 5×15 m, sân trước 5 m, vườn sau 11 m, 3 phòng ngủ, 3 WC, phòng thờ, sân giặt phơi, sân ô tô phía trước và vườn phía sau.
+Demo nhà 3 tầng trên lô đất 5×31 m: xây 5×15 m, sân trước 5 m, vườn sau 11 m, 3 phòng ngủ, 3 WC, vách thờ, sân giặt phơi, sân ô tô phía trước và vườn phía sau.
 
 - Kéo để xoay, cuộn để phóng to thu nhỏ.
 - Bấm "Đi bộ trong nhà" để tự đi qua các phòng và lên cầu thang: phím W A S D hoặc mũi tên, trên điện thoại dùng cần tròn.
 - Bóc từng tầng, vào từng phòng, đổi ngày và tối.
-- So sánh hai phương án phòng con ở tầng 2.
-- Xem vị trí điều hoà và hướng gió từng phòng.
+- So sánh ba phương án bố trí phòng: master lớn với phòng ngủ sau ở tầng 2 và 3 (mặc định), hai phòng con song song, hoặc phòng trước phòng sau.
+- Mở từng tầng rồi bấm vào tên phòng để vào xem phòng đó, kéo để nhìn quanh.
 
 Toàn bộ nằm trong `index.html`. Mở file bằng Chrome hoặc Edge, cần có mạng để tải Three.js và phông chữ.
 
