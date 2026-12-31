@@ -1,6 +1,6 @@
 # Nhà phố 5×31 m, mô hình 3D
 
-Demo nhà 2 tầng 1 tum trên lô đất 5×31 m: xây 5×14 m, 3 phòng ngủ, 3 WC, phòng thờ, sân giặt phơi, sân ô tô phía trước và vườn phía sau.
+Demo nhà 2 tầng 1 tum trên lô đất 5×31 m: xây 5×15 m, sân trước 5 m, vườn sau 11 m, 3 phòng ngủ, 3 WC, phòng thờ, sân giặt phơi, sân ô tô phía trước và vườn phía sau.
 
 - Kéo để xoay, cuộn để phóng to thu nhỏ.
 - Bấm "Đi bộ trong nhà" để tự đi qua các phòng và lên cầu thang: phím W A S D hoặc mũi tên, trên điện thoại dùng cần tròn.
