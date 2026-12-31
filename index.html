@@ -273,7 +273,7 @@ function fronds(g,x,y,z,n,len,w,hue=.29,up=.9,zr){const a=[],lim=(c,d,lo,hi)=>d>
 
 /* ================= TẦNG 1 ================= */
 B('f1lo','tile',.2,.0,.0,4.8,Y1,14);B('f1lo','stone',0,0,-.02,5,Y1-.001,.2);
-B('f1lo','wet',.2,Y1,5,1.9,Y1+.01,7.2);
+B('f1lo','wet',.2,Y1,5,2.1,Y1+.01,5.7);B('f1lo','wet',.2,Y1,5.7,2.65,Y1+.01,7.2);
 wall(1,'z',0,.2,0,14,[],'white',-.3);wall(1,'z',4.8,.2,0,14,[],'white',-.3);
 // lớp trát trong nhà để tường trong ấm hơn tường ngoài
 wall(1,'z',.2,.008,.2,13.8);wall(1,'z',4.792,.008,.2,13.8);
@@ -283,14 +283,14 @@ for(let x=4.02;x<4.95;x+=.075)BS(1,'lam',x,0,-.05,x+.045,3.15,0);
 // mặt sau
 wall(1,'x',13.8,.2,.2,4.8,[[.5,4.0,0,2.6]],'white');slid(1,13.9,.5,4,2.6,3,{1:-1},-1);
 // WC tầng 1
-wall(1,'x',4.9,.1,.2,2.75);wall(1,'z',1.9,.1,5,7.2,[[6.35,7.1,0,2.2]]);door(1,'z',1.9,.1,6.35,7.1,0,true);
+wall(1,'x',4.9,.1,.2,2.75);wall(1,'z',2.1,.1,5,5.6);wall(1,'z',2.65,.1,5.7,7.2,[[6.35,7.1,0,2.2]]);door(1,'z',2.65,.1,6.35,7.1,0,true);
 // hộp kỹ thuật chạy thẳng từ tầng 1 lên mái tum: ống nước, ống thông hơi, máng điện; mỗi tầng một cửa thăm
-wall(1,'z',2.65,.1,5,5.6,[[5.02,5.58,0,2.2]]);wall(1,'x',5.6,.1,2,2.75);door(1,'z',2.65,.1,5.02,5.58,0,true,2.2,-1);DOORS.at(-1).look=1;
+wall(1,'z',2.65,.1,5,5.6,[[5.02,5.58,0,2.2]]);wall(1,'x',5.6,.1,2.1,2.75);door(1,'z',2.65,.1,5.02,5.58,0,true,2.2,-1);DOORS.at(-1).look=1;
 for(const [L,b,e] of [[1,Y1,Y2],[2,Y2,Y3],[3,Y3,Y3+H3]]){const q=(mt,x,z,d)=>{C('f'+L+'lo',mt,x,b,z,CUT,d);C('f'+L+'hi',mt,x,b+CUT,z,e-b-CUT,d)};
  q('potW',2.3,5.5,.055);q('grey',2.43,5.52,.045);q('potW',2.54,5.53,.03);q('blue',2.27,5.36,.014);q('rust',2.27,5.3,.014);
  BS(L,'steel',2.6,0,5.1,2.645,e-b,5.34);for(let i=0;i<4;i++)q(['black','rust','blue','mustard'][i],2.592,5.13+i*.06,.009);hit('site',2.05,b,4.96+HZ,2.7,e-.2,5.62+HZ)}
 wall(1,'x',7.2,.1,.2,2.75,[[.6,1.5,1.5,2.3]]);win(1,'x',7.25,.6,1.5,1.5,2.3,1,'frost');
-wall(1,'x',5,.012,.2,1.9,[],'wcwall');wall(1,'z',.208,.012,5,7.2,[],'wcwall');wall(1,'x',7.188,.012,.2,1.9,[[.6,1.5,1.5,2.3]],'wcwall');
+wall(1,'x',5,.012,.2,2.1,[],'wcwall');wall(1,'z',2.088,.012,5,5.7,[],'wcwall');wall(1,'x',5.7,.012,2.088,2.65,[],'wcwall');wall(1,'z',2.638,.012,5.7,7.2,[[6.35,7.1,0,2.2]],'wcwall');wall(1,'z',.208,.012,5,7.2,[],'wcwall');wall(1,'x',7.188,.012,.2,2.65,[[.6,1.5,1.5,2.3]],'wcwall');
 // kính giếng trời
 win(1,'z',2.72,7.3,9.05,0,3.12,2);win(1,'x',9.05,.2,2.75,0,3.12,2);
 // vách kính ngăn bếp với sảnh thang: ô thoáng cố định phía trên, ô kính cố định trước tủ lạnh, cánh trượt nép vào sau ô kính đó
@@ -344,7 +344,12 @@ function wc(g,x,y,z,ry){const q=(mt,geo,px,py,pz,rx=0)=>add(g,mt,geo,tr(px,py,pz
   q('ceramic',new RoundedBoxGeometry(.36,.4,.2,3,.04),0,.6,.1);const b=new T.SphereGeometry(.2,28,18);b.scale(.92,.9,1.3);q('ceramic',b,0,.27,.4);q('ceramic',new T.CylinderGeometry(.19,.13,.24,24),0,.12,.32);const l=new T.CylinderGeometry(.2,.2,.03,30);l.scale(.95,1,1.3);q('ceramic',l,0,.43,.4)}
 function basin(g,x0,y,z0,x1,z1,side){B(g,'oak',x0,y+.42,z0,x1,y+.78,z1);B(g,'stone',x0-.01,y+.78,z0,x1+.01,y+.81,z1);const cx=(x0+x1)/2,cz=(z0+z1)/2;C(g,'ceramic',cx,y+.81,cz,.12,.16,.2,32);C(g,'cab',cx,y+.925,cz,.008,.17);C(g,'steel',cx+side[0]*.21,y+.81,cz+side[1]*.21,.28,.014);B(g,'steel',cx+Math.min(0,side[0]*.21)-(side[0]?0:.012),y+1.07,cz+Math.min(0,side[1]*.21)-(side[1]?0:.012),cx+Math.max(0,side[0]*.21)+(side[0]?0:.012),y+1.09,cz+Math.max(0,side[1]*.21)+(side[1]?0:.012))}
 {const g='f1lo',y=Y1;wc(g,.22,y,6.22,Math.PI/2);basin(g,.225,y,6.58,.68,7.15,[-1,0]);BS(1,'mirror',.222,1.1,6.6,.232,1.95,7.12);
- BS(1,'glass',.22,0,5.88,1.15,2,5.89);BS(1,'steel',.24,1.0,5.38,.27,2.1,5.41);BS(1,'steel',.24,2.08,5.27,.48,2.1,5.52)}
+ BS(1,'glass',.22,0,5.88,1.15,2,5.89);BS(1,'steel',.24,1.0,5.38,.27,2.1,5.41);BS(1,'steel',.24,2.08,5.27,.48,2.1,5.52);
+ // tủ chứa đồ kín trần, phẳng cạnh hộp kỹ thuật, có một ngăn hở để khăn
+ const X0=2.1,X1=2.638,Z0=5.712,Z1=6.27,xm=(X0+X1)/2;BS(1,'black',X0+.01,0,Z0,X1,.07,Z1-.03);BS(1,'oak',X0,.07,Z0,X1,1.0,Z1);BS(1,'oak',X0,1.4,Z0,X1,3.14,Z1);BS(1,'walnut',X0,1.0,Z0,X1,1.4,Z0+.02);for(const x of [X0,X1-.02])BS(1,'oak',x,1.0,Z0+.02,x+.02,1.4,Z1);
+ for(const [u,v] of [[.08,.99],[1.41,2.38],[2.39,3.13]])for(const [a,b] of [[X0+.003,xm-.002],[xm+.002,X1-.003]])BS(1,'oak',a,u,Z1,b,v,Z1+.02);
+ for(const [u,v] of [[.62,.86],[1.52,1.76]])for(const x of [xm-.035,xm+.023])BS(1,'brass',x,u,Z1+.02,x+.012,v,Z1+.034);
+ for(const [i,mt] of [[0,'linen'],[1,'sage'],[2,'linen']])RB(g,mt,X0+.05,y+1.005+i*.06,5.86,X0+.3,y+1.062+i*.06,6.2,.02);C(g,'ceramic',2.5,y+1.0,6.08,.16,.035,.03);C(g,'terra',2.57,y+1.0,6.0,.12,.03)}
 // Giếng trời: tiểu cảnh vách đá, nước chảy, hồ nhỏ
 {const g='f1lo',y=Y1,zr=[7.36,8.95];B(g,'gravel',.2,y,7.3,2.7,y+.06,9.0);
  const rock=(x,z,q,sy,k)=>{const o=new T.SphereGeometry(q,20,14),p=o.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)/q,v=p.getY(i)/q,w=p.getZ(i)/q,d=1+.13*Math.sin(3.1*u+k)*Math.cos(2.7*w+k*2)+.09*Math.sin(5.3*v+k)+.05*Math.sin(9*u-7*w+k);p.setXYZ(i,u*d*q,v*d*q*sy,w*d*q*.85)}o.computeVertexNormals();add(g,'rock',o,tr(x,y+.05+q*sy*.55,z,0,k))};
@@ -667,7 +672,7 @@ const V=[
  {id:'con-2',n:'Phòng con 2',a:'Rộng 2,25 m, 11,2 m²',t:'Cũng có cửa lùa ra ban công. Bớt một góc gần cửa để làm lối vào phòng con 1.',p:[4.5,5.25,16.95],l:[3.5,4.5,20.6],r:[3.9,19.2,.5,1.9],y:Y2,i:8,
   A:{a:'3,5×2,7 m = 9,5 m²',t:'Phòng giữa nhà, cửa sổ chỉ mở được vào giếng trời.',p:[3.5,5.25,16.6],l:[1.2,4.4,18],r:[2,17.4,1,.8],i:7}},
  {id:'wc-chung',n:'WC chung tầng 2',a:'2,45×1,5 m = 3,7 m²',t:'Cho hai con dùng, có cửa sổ thoáng ra giếng trời. Nằm trên WC tầng 1 nên đường ống ngắn.',p:[2.5,5.35,14.05],l:[1.1,4.35,13],r:[1.5,13.45,.5,.35],y:Y2,i:5.5},
- {id:'wc-1',n:'WC tầng 1',a:'1,7×2,2 m = 3,7 m²',t:'Cho khách và người lớn tuổi, có vòi tắm, thoáng ra giếng trời.',p:[1.75,2.0,12.8],l:[.6,1.05,13.75],r:[1,13.2,.4,.6],y:Y1,i:4.5},
+ {id:'wc-1',n:'WC tầng 1',a:'Khoảng 5 m²',t:'Cho khách và người lớn tuổi, có vòi tắm, tủ chứa đồ kín trần, thoáng ra giếng trời.',p:[2.4,1.95,14.05],l:[1.4,1.2,12.75],r:[1.3,13.4,.6,.5],y:Y1,i:4.5},
  {id:'thang-tum',n:'Thang lên tum',a:'18 bậc cao 18 cm',t:'Nằm ngay trên thang cũ nên không mất thêm diện tích phòng. Bước vào từ cuối hành lang, ba bậc đầu rẽ quạt.',p:[2.92,Y2+1.7,12.12],l:[4.3,Y2+1.05,13.0],r:[3.3,14,.3,1.2],y:Y2,i:7},
  {id:'hop-kt',n:'Hộp kỹ thuật',a:'Lòng 45×60 cm',t:'Một trục thẳng từ tầng 1 lên mái tum cho ống nước, thoát nước, thông hơi và máng điện. Mỗi tầng có một cửa thăm để sửa chữa.',p:[3.7,1.95,11.75],l:[2.5,1.3,12.42],r:[3.3,11.9,.2,.3],y:Y1,i:6},
  {id:'goc-tum',n:'Góc sảnh tum',a:'Rộng 1,6 m, sâu 40 cm',t:'Khoảng trống cạnh hộp kỹ thuật làm vách nan gỗ, đĩa trăng hắt sáng, kệ thấp và bonsai. Lên hết thang là nhìn thấy.',p:[3.62,Y3+1.55,14.35],l:[2.3,Y3+1.08,13.4],r:[3.2,14.2,.3,.6],y:Y3-.35,i:5},
@@ -681,7 +686,7 @@ const LB={
  hf2:[[3.75,6.95,9.7,'Master','12.000 BTU']],
  hB:[[1.9,6.95,16.1,'Con 1','9.000 BTU'],[4.15,6.95,17.8,'Con 2','9.000 BTU']],
  hA:[[2.95,6.95,16.1,'Con 2','9.000 BTU'],[2.8,6.95,18.9,'Con 1','9.000 BTU']],
- f1:[[2.4,1.8,12.3,'Hộp KT',''],[2.4,1,9.2,'Phòng khách','22 m²'],[1.05,1,13.1,'WC 1','3,7 m²'],[1.4,1,15.2,'Giếng trời','4,3 m²'],[4.3,2,13.2,'Thang',''],[2.4,1,18.4,'Bếp, ăn','21,6 m²'],[2.5,.5,3.4,'Sân ô tô','35 m²'],[2.5,.5,26.4,'Vườn','50 m²']],
+ f1:[[2.4,1.8,12.3,'Hộp KT',''],[2.4,1,9.2,'Phòng khách','22 m²'],[1.05,1,13.1,'WC 1','5 m²'],[1.4,1,15.2,'Giếng trời','4,3 m²'],[4.3,2,13.2,'Thang',''],[2.4,1,18.4,'Bếp, ăn','21,6 m²'],[2.5,.5,3.4,'Sân ô tô','35 m²'],[2.5,.5,26.4,'Vườn','50 m²']],
  f2:[[2.45,5.1,12.3,'Hộp KT',''],[2.5,4.5,8,'Master','16 m²'],[3.4,4.2,5.7,'Ban công','5 m²'],[3.5,4.5,10.9,'Thay đồ','5,2 m²'],[1.1,4.5,11.2,'WC master','5,1 m²'],[1.4,4.5,13.45,'WC chung','3,7 m²'],[1.4,4.5,15.2,'Giếng trời',''],[4.3,4,13.6,'Thang','']],
  B:[[1.3,4.5,19,'Con 1','12,4 m²'],[3.7,4.5,18.6,'Con 2','11,2 m²'],[2.5,4,22.4,'Ban công','5,5 m²']],
  A:[[2,4.5,17.4,'Con 2','9,5 m²'],[2.5,4.5,20.2,'Con 1','12,4 m²'],[2.5,4,22.4,'Ban công','5,5 m²']],
@@ -747,7 +752,7 @@ function reach(){if(spots[plan])return spots[plan];const L=[[3.1,.6,0]],seen=new
 const near=(x,z,f)=>{let b=null,d=1e9;for(const s of reach()){const q=(s[0]-x)**2+(s[1]-z)**2+((s[2]-f)*4)**2;if(q<d){d=q;b=s}}return b};
 // đang đứng ở phòng nào: [tên, id góc nhìn để lấy đèn] hoặc [tên] nếu ngoài trời
 function where(x,z,f){const h=z-HZ;
- if(f<2)return h<0?['Sân trước']:h>14?['Vườn sau']:x<1.95&&h>4.95&&h<7.25?['WC tầng 1','wc-1']:h>9.07?['Bếp và ăn','bep']:h<4.4?['Phòng khách','khach']:['Sảnh thang','vach-bep'];
+ if(f<2)return h<0?['Sân trước']:h>14?['Vườn sau']:x<2.7&&h>4.95&&h<7.25?['WC tầng 1','wc-1']:h>9.07?['Bếp và ăn','bep']:h<4.4?['Phòng khách','khach']:['Sảnh thang','vach-bep'];
  if(f<5.6){if(h<-.75)return['Ban công master','ban-cong'];if(h<2.85)return['Phòng master','master'];if(h<4.95||h<5.65&&x<2.7)return x<2.15?['WC master','wc-master']:['Phòng thay đồ','thay-do'];if(h>14.7)return['Ban công sau'];if(x<2.7&&h<7.25)return['WC chung tầng 2','wc-chung'];
   const hall=['Hành lang tầng 2','thang-tum'];if(h<9.05)return hall;if(plan=='A')return h>11.85?['Phòng con 1','con-1']:x<3.75?['Phòng con 2','con-2']:hall;return x<2.5?['Phòng con 1','con-1']:x<3.55&&h<10.15?hall:['Phòng con 2','con-2']}
  return h<1.5?['Sân trước tum']:h<6.05?['Phòng thờ','phong-tho']:h>10.15?['Sân giặt phơi','giat-phoi']:['Sảnh tum','sanh-tum']}
@@ -757,7 +762,7 @@ function region(){const [name,id]=where(walk.x,walk.z,walk.f);if(walk.name===nam
  cur=v?{id,m:'room',r:v.r,y:v.y,room:{i:v.i}}:{id:'di-bo',m:'ext'};
  $('opt').hidden=!['con-1','con-2'].includes(id);$('tong').hidden=!['master','ban-cong','thay-do','wc-master'].includes(id);
  const h=document.createElement('h2'),p=document.createElement('p');h.textContent=name;p.textContent=HINT;$('info').replaceChildren(h,p);light();dirty()}
-function swing(dt){let mv=false;const az=walk?ctl.getAzimuthalAngle():0;for(const d of DOORS){const w=walk&&Math.abs(walk.f-d.y)<.7&&(d.look?Math.hypot(walk.x-d.x,walk.z-d.z)<1.3&&((walk.x-d.x)*Math.sin(az)+(walk.z-d.z)*Math.cos(az))>.8*Math.hypot(walk.x-d.x,walk.z-d.z):Math.hypot(walk.x-d.x,walk.z-d.z)<(d.t>0?1.8:1.5))?1:0;if(d.t!==w){d.t=w>d.t?Math.min(1,d.t+dt*2.2):Math.max(0,d.t-dt*1.6);d.set(d.t*d.t*(3-2*d.t));mv=true}}if(mv){doorV++;dirty()}}
+function swing(dt){let mv=false;for(const d of DOORS){const w=walk&&Math.abs(walk.f-d.y)<.7&&!d.look&&Math.hypot(walk.x-d.x,walk.z-d.z)<(d.t>0?1.8:1.5)?1:0;if(d.t!==w){d.t=w>d.t?Math.min(1,d.t+dt*2.2):Math.max(0,d.t-dt*1.6);d.set(d.t*d.t*(3-2*d.t));mv=true}}if(mv){doorV++;dirty()}}
 let doorV=0,last=0;const keys=new Set(),stick={x:0,y:0};
 function enter(x,z,f,dx,dz,dy=-.08){walk.x=x;walk.z=z;walk.f=f;walk.name=null;const l=Math.hypot(dx,dz)||1;cam.position.set(x,f+EYE,z);ctl.target.set(x+dx/l*.02,f+EYE+dy*.02,z+dz/l*.02);region();ctl.update()}
 function redoor(){for(const d of DOORS)d.set(d.t*d.t*(3-2*d.t))}
