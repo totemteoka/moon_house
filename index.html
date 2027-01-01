@@ -1171,8 +1171,8 @@ VAR='E';RAW=true;{
  {const g='f1lo',y=Y1;ZM=E16[1];
   ZM=null;wall(1,'x',15.8,.2,.2,4.8,[[.3,.9,1.75,2.4],[1.95,3.45,.1,2.5],[3.75,4.65,0,2.5]],'white');win(1,'x',15.9,1.95,3.45,.1,2.5,2);win(1,'x',15.9,.3,.9,1.75,2.4,1,'frost');
   wall(1,'x',11.1,.1,.2,3.6);wall(1,'z',3.5,.1,11.2,13.6,[[11.27,12.02,0,2.2]]);door(1,'z',3.5,.1,11.27,12.02,0,false,2.2,-1);
-  // WC và phòng tắm là hai phòng riêng ở góc sau bên phải
-  wall(1,'x',13.6,.1,.2,3.6,[[1.95,2.9,.9,2.3]]);win(1,'x',13.65,1.95,2.9,.9,2.3,2);wall(1,'x',14.65,.1,.2,1.7);wall(1,'z',1.7,.1,13.7,15.8,[[13.8,14.5,0,2.2],[14.85,15.55,0,2.2]]);door(1,'z',1.7,.1,13.8,14.5,0,false,2.2,-1);door(1,'z',1.7,.1,14.85,15.55,0,false,2.2,-1);ZM=E16[1];
+  // WC và chỗ tắm chung một phòng ở góc sau bên phải, một cửa cạnh cửa ra vườn
+  wall(1,'x',13.6,.1,.2,3.6,[[1.95,2.9,.9,2.3]]);win(1,'x',13.65,1.95,2.9,.9,2.3,2);wall(1,'z',1.7,.1,13.7,15.8,[[14.85,15.55,0,2.2]]);door(1,'z',1.7,.1,14.85,15.55,0,true,2.2,-1);ZM=E16[1];
   // cửa kính ra vườn, mở ra ngoài
   for(const x of [3.75,4.6])BS(1,'metal',x,0,15.06,x+.05,2.5,15.14);BS(1,'metal',3.75,2.44,15.06,4.65,2.5,15.14);
   {const l=leaf(1,3.8,15.1,4.2,15.1,(q,t)=>{q.rotation.y=-1.5*t}),w=.8;l('metal',0,.01,-.02,.06,2.43,.02);l('metal',w-.06,.01,-.02,w,2.43,.02);l('metal',.06,.01,-.02,w-.06,.1,.02);l('metal',.06,2.36,-.02,w-.06,2.43,.02);l('glass',.06,.1,-.005,w-.06,2.36,.005);for(const z of [-.05,.025])l('brass',w-.045,.9,z,w-.02,1.3,z+.025)}
@@ -1233,17 +1233,17 @@ VAR='E';RAW=true;{
    BS(1,'walnut',4.768,1.15,cz-.5,4.79,1.85,cz+.5);BS(1,'linen',4.763,1.18,cz-.47,4.769,1.82,cz+.47);BS(1,'sage',4.759,1.3,cz-.3,4.764,1.7,cz-.02);BS(1,'rust',4.759,1.42,cz+.06,4.764,1.62,cz+.3)}
   for(const [x,z] of [[1.6,8.1],[1.6,9.3],[2.9,9.3],[4.1,9.7]]){C('f1hi','black',x,y+3.125,z,.02,.05);C('f1hi','lamp',x,y+3.12,z,.006,.036)}
   ZM=null;/* WC tầng 1: bồn cầu, chậu nhỏ */
-  const op=(a,b,o)=>{wall(1,'x',a,.012,.2,1.7,[],'wcwall');wall(1,'x',b-.012,.012,.2,1.7,[],'wcwall');wall(1,'z',.208,.012,a,b,[],'wcwall');wall(1,'z',1.688,.012,a,b,[o],'wcwall')};
-  NOC=true;B(g,'wet',.2,y,13.7,1.7,y+.008,14.65);B(g,'wet',.2,y,14.75,1.7,y+.008,15.8);op(13.7,14.65,[13.8,14.5,0,2.2]);wall(1,'x',14.75,.012,.2,1.7,[],'wcwall');wall(1,'z',.208,.012,14.75,15.8,[],'wcwall');wall(1,'z',1.688,.012,14.75,15.8,[[14.85,15.55,0,2.2]],'wcwall');wall(1,'x',15.788,.012,.2,1.7,[[.3,.9,1.75,2.4]],'wcwall');NOC=false;
-  /* phòng tắm sát phòng ngủ: sen đứng, vách kính */
-  BS(1,'green',.221,0,13.712,.23,2.6,14.638);BS(1,'glass',1.0,0,13.715,1.01,2.05,14.15);BS(1,'metal',.995,0,14.14,1.015,2.05,14.155);
-  BS(1,'steel',.24,1.0,13.95,.27,2.2,13.98);BS(1,'steel',.24,2.18,13.83,.52,2.2,14.1);BS(1,'steel',.23,1.05,13.88,.3,1.11,14.05);BS(1,'stone',.232,.42,14.27,.52,.46,14.636);BS(1,'black',.232,1.2,14.2,.33,1.215,14.6);for(const [z,m,t] of [[14.28,'sage',.16],[14.38,'linen',.2],[14.48,'terra',.14]])C(g,m,.28,y+1.215,z,t,.03,.03);
-  BS(1,'steel',1.1,1.55,13.72,1.6,1.565,13.735);NOC=true;BS(1,'linen',1.18,1.0,13.718,1.5,1.57,13.74);NOC=false;C('f1hi','lamp',.7,y+3.1,14.17,.03,.11,.11,30);B('f1hi','grey',.35,y+3.12,14.35,.6,y+3.145,14.6);
-  /* WC ở góc ngoài: bồn cầu, chậu nhỏ, ô thoáng ra vườn */
-  wc(g,.222,y,15.22,Math.PI/2);B(g,'oak',.95,y+.55,15.55,1.4,y+.78,15.786);B(g,'stone',.94,y+.78,15.53,1.41,y+.8,15.788);C(g,'ceramic',1.175,y+.8,15.66,.1,.09,.115,32);C(g,'grey',1.175,y+.895,15.66,.006,.09,.09,32);BS(1,'black',1.165,.95,15.67,1.185,.97,15.788);guongTuong(1,.98,1.37,1.15,1.95,15.786,-1,[.2,14.75,1.7,15.8]);
-  BS(1,'green',.221,0,14.762,.23,2.6,15.788);BS(1,'steel',.3,.7,14.764,.45,.8,14.81);C('f1hi','lamp',.95,y+3.1,15.27,.03,.11,.11,30);
+  NOC=true;B(g,'wet',.2,y,13.7,1.7,y+.008,15.8);wall(1,'x',13.7,.012,.2,1.7,[],'wcwall');wall(1,'z',.208,.012,13.7,15.8,[],'wcwall');wall(1,'z',1.688,.012,13.7,15.8,[[14.85,15.55,0,2.2]],'wcwall');wall(1,'x',15.788,.012,.2,1.7,[[.3,.9,1.75,2.4]],'wcwall');NOC=false;
+  // chỗ tắm phía trong, sát vách phòng ngủ: sen đứng, vách kính ngang
+  BS(1,'green',.221,0,13.712,.23,2.6,14.56);BS(1,'glass',.222,0,14.56,.95,2.05,14.57);BS(1,'metal',.945,0,14.552,.962,2.05,14.578);
+  BS(1,'steel',.24,1.0,14.1,.27,2.2,14.13);BS(1,'steel',.24,2.18,13.98,.52,2.2,14.25);BS(1,'steel',.23,1.05,14.03,.3,1.11,14.2);BS(1,'black',.5,1.2,13.713,.95,1.215,13.82);for(const [x,m,t] of [[.58,'sage',.16],[.72,'linen',.2],[.86,'terra',.14]])C(g,m,x,y+1.215,13.765,t,.03,.03);
+  BS(1,'steel',1.1,1.55,13.72,1.6,1.565,13.735);NOC=true;BS(1,'linen',1.18,1.0,13.718,1.5,1.57,13.74);NOC=false;
+  // chậu rửa giữa, bồn cầu dưới ô thoáng
+  basin(g,.222,y,14.61,.64,15.06,[-1,0]);BS(1,'black',.22,1.1,14.63,.232,2.0,15.05);guong('f1hi',new T.PlaneGeometry(.39,.87),.234,y+1.55,14.84,Math.PI/2,[.24,13.72,1.69,15.78]);
+  wc(g,.222,y,15.43,Math.PI/2);BS(1,'steel',.62,.7,15.74,.77,.8,15.786);
+  for(const z of [14.15,15.2])C('f1hi','lamp',.95,y+3.1,z,.03,.11,.11,30);B('f1hi','grey',.35,y+3.12,14.2,.6,y+3.145,14.45);
   /* phòng ngủ tầng 1, sát bếp */
-  NOC=true;B(g,'floorW',.2,y,11.2,3.5,y+.012,13.6);B(g,'floorW',1.8,y,13.7,3.6,y+.012,15.8);B(g,'floorW',3.6,y,11.1,4.8,y+.012,15.8);NOC=false;
+  NOC=true;B(g,'floorW',.2,y,11.2,3.5,y+.012,13.6);B(g,'gachX',1.8,y,13.7,3.6,y+.012,15.8);B(g,'gachX',3.6,y,11.1,4.8,y+.012,15.8);NOC=false;
   const M=12.45;bed(g,.27,y+.012,M-.725,2.25,M+.725,'blue','x');B(g,'rug',1.35,y+.012,M-.95,2.75,y+.022,M+.95);
   BS(1,'tamT',.209,0,M-.75,.224,3.12,M+.75);for(let i=0;i<=2;i++){const z=M-.75+.75*i;BS(1,'brass',.223,0,z-.004,.227,3.12,z+.004)}for(const [u,v] of [[11.21,M-.755],[M+.755,13.59]]){BS(1,'wood',.209,0,u,.216,3.12,v);for(let z=u+.008;z<v-.02;z+=.047)BS(1,'oak',.216,0,z,.236,3.12,z+.028)}
   for(const z of [M-.94,M+.94]){RB(g,'oak',.236,y+.32,z-.14,.56,y+.47,z+.14,.008);C(g,'brass',.4,y+.47,z,.18,.008);C(g,'lamp',.4,y+.62,z,.16,.09,.065)}
@@ -1259,44 +1259,44 @@ VAR='E';RAW=true;{
  /* ================= TẦNG 2: master phía vườn, phòng ngủ nhỏ phía trước ================= */
  {const g='f2lo',y=Y2,son=(x0,y0,z0,x1,y1,z1,mt='ghi')=>{for(const [G0,a,b] of [['mdlo',y0,Math.min(y1,CUT)],['mdhi',Math.max(y0,CUT),y1]])if(b-a>.001)B(G0,mt,x0,Y2+a,z0,x1,Y2+b,z1)};
   ZM=z=>z+.75;/* --- vách --- */
-  // lối nhỏ x .2-1.3 là tiền sảnh: cửa phòng ngủ ở cuối lối, cửa WC ở vách bên
-  wall(2,'x',4.1,.1,1.3,4.8);wall(2,'x',2.5,.1,.2,4.8,[[.32,1.17,0,2.2]]);door(2,'x',2.5,.1,.32,1.17,0,false,2.2,1);wall(2,'z',1.3,.1,2.6,4.1,[[3.3,4.0,0,2.2]]);door(2,'z',1.3,.1,3.3,4.0,0,true,2.2,1);
-  for(const [a,b,mt] of [[1.75,2.25,'sage'],[2.4,2.9,'rust']]){BS(2,'black',a,1.2,4.2,b,1.9,4.22);BS(2,'linen',a+.02,1.22,4.22,b-.02,1.88,4.224);BS(2,mt,a+.12,1.38,4.224,b-.14,1.7,4.228)}
-  ZM=nua;wall(2,'x',7.6,.1,.2,4.8,[[1.2,2.05,0,2.2],[2.4,4.7,2.6,3.0]]);door(2,'x',7.6,.1,1.2,2.05,0,false,2.2,-1);win(2,'x',7.65,2.4,4.7,2.6,3.0,3,'frost');
+  // hai phòng đều khép kín: một vách ngang nhà, cửa phòng mở ra chiếu tới của thang, cửa WC nằm trong phòng
+  ZM=null;wall(2,'x',4.85,.1,.2,4.8,[[.76,1.5,0,2.2],[1.7,2.5,0,2.2]]);door(2,'x',4.85,.1,1.7,2.5,0,false,2.2,1);door(2,'x',4.85,.1,.76,1.5,0,true,2.2,-1);wall(2,'z',1.55,.1,4.95,8.1);
+  for(const [a,b,mt] of [[5.95,6.4,'sage'],[6.55,7.0,'rust']]){BS(2,'black',1.65,1.2,a,1.67,1.9,b);BS(2,'linen',1.67,1.22,a+.02,1.674,1.88,b-.02);BS(2,mt,1.674,1.38,a+.1,1.678,1.7,b-.12)}
+  ZM=nua;wall(2,'x',7.6,.1,.2,4.8,[[1.7,2.5,0,2.2],[2.6,4.7,2.6,3.0]]);door(2,'x',7.6,.1,1.7,2.5,0,false,2.2,-1);win(2,'x',7.65,2.6,4.7,2.6,3.0,3,'frost');
   wall(2,'x',9.6,.1,.2,2.8);wall(2,'z',2.7,.1,9.7,11.5,[[9.76,10.46,0,2.2]]);TAG='M';door(2,'z',2.7,.1,9.76,10.46,0,false,2.2,-1);TAG='';wall(2,'x',11.5,.1,.2,4.8,[[2.85,4.15,0,2.4]]);
   // lan can ô thang
   ZM=null;B(g,'glass',XO-.03,y+.04,ZO,XO-.018,y+1.0,TA);B(g,'slate',XO-.05,y+1.0,ZO-.02,XO,y+1.045,TA+.02);ZM=nua;
-  /* --- sảnh thang: hộp kỹ thuật ốp nan gỗ, tủ thấp bằng mặt hộp --- */
-  BS(2,'white',.2,0,5.74,.68,H2,6.36);BS(2,'walnut',.68,0,5.72,.69,H2,6.38);for(let z=5.725;z<6.36;z+=.047)BS(2,'oak',.69,0,z,.708,H2,z+.03);
-  B(g,'black',.2,y,6.38,.64,y+.08,7.58);B(g,'white',.2,y+.08,6.38,.68,y+.8,7.6);RB(g,'oak',.2,y+.8,6.38,.7,y+.83,7.6,.006);for(const z of [6.79,7.19])B(g,'black',.678,y+.1,z-.002,.683,y+.79,z+.002);
-  C(g,'ceramic',.42,y+.83,6.7,.24,.07,.05);fronds(g,.42,y+1.05,6.7,14,.4,.06,.2);C(g,'brass',.42,y+.83,7.3,.12,.05,.05);BS(2,'black',.2,1.3,6.62,.215,2.1,7.36);BS(2,'linen',.215,1.32,6.64,.219,2.08,7.34);BS(2,'sage',.219,1.45,6.74,.222,1.85,7.02);BS(2,'rust',.219,1.62,7.06,.222,1.95,7.24);
-  for(const [x,z] of [[1.6,4.65],[1.6,5.9],[1.6,7.1],[3.4,4.65]])C('f2hi','lamp',x,y+3.08,z,.015,.06);
+  /* --- sảnh thang --- */ZM=null;for(const z of [5.4,6.5,7.6])C('f2hi','lamp',2.13,y+3.08,z,.015,.06);
   /* --- phòng ngủ trước --- */
-  ZM=null;{const M=-.12,N=.72;B(g,'rug',1.9,y,-.1,3.7,y+.012,1.92);
+  ZM=null;{const M=-1.19,N=1.79;B(g,'rug',1.75,y,N-1.3,3.7,y+.012,N+1.3);
    // đầu giường tựa tường trái: dựng ở tường phải rồi xoay nửa vòng
    XF=tr(4.99,0,.6,0,Math.PI);bed(g,.27,y,M-.8,2.28,M+.8,'blue','x');BS(2,'tamT',.215,0,M-.93,.226,H2,M+.93);for(let i=0;i<=3;i++){const z=M-.93+.62*i;BS(2,'brass',.225,0,z-.004,.229,H2,z+.004)}
-   for(const [u,v] of [[-2.05,M-.935],[M+.935,1.27]]){BS(2,'wood',.215,0,u,.22,H2,v);for(let z=u+.008;z<v-.02;z+=.047)BS(2,'oak',.22,0,z,.24,H2,z+.028)}
-   for(const e of [-1]){const z=M+e*1.04;RB(g,'oak',.24,y+.3,z-.16,.6,y+.47,z+.16,.008);C(g,'brass',.42,y+.47,z,.17,.008);C(g,'lamp',.42,y+.62,z,.17,.1,.075)}
+   for(const [u,v] of [[-3.65,M-.935],[M+.935,1.27]]){BS(2,'wood',.215,0,u,.22,H2,v);for(let z=u+.008;z<v-.02;z+=.047)BS(2,'oak',.22,0,z,.24,H2,z+.028)}
+   for(const e of [-1,1]){const z=M+e*1.04;RB(g,'oak',.24,y+.3,z-.16,.6,y+.47,z+.16,.008);C(g,'brass',.42,y+.47,z,.17,.008);C(g,'lamp',.42,y+.62,z,.17,.1,.075)}
    XF=null;
-   ZM=z=>z+.75;tuKinh(g,tr(4.79,y,2.49,0,Math.PI),2.2,.58,2.5,3);BS(2,'white',2.59,2.5,1.93,4.79,H2,2.5);ZM=null;ban(g,tr(.21,y,N+.7,0,Math.PI/2),1.4,.58);ghe(g,1.12,y,N,-Math.PI/2);keSach(2,.21,.42,N-.7,N+.7,1.5,'z');
-   C('f2hi','lamp',2.3,y+3.04,N,.05,.24,.24,40);add('f2hi','brass',new T.TorusGeometry(.25,.014,8,48),tr(2.3,y+3.05,N,Math.PI/2));C('f2hi','lamp',.75,y+3.06,3.7,.02,.1)}
-  ZM=z=>z+.75;
-  /* --- WC chung, cửa ra sảnh thang --- */
-  NOC=true;B(g,'wet',1.4,y,2.6,4.8,y+.008,4.1);wall(2,'x',2.6,.012,1.4,4.8,[],'wcwall');wall(2,'x',4.088,.012,1.4,4.8,[],'wcwall');wall(2,'z',1.4,.012,2.6,4.1,[[3.3,4.0,0,2.2]],'wcwall');wall(2,'z',4.78,.012,2.6,4.1,[],'wcwall');NOC=false;
-  basin(g,1.5,y,2.615,2.4,3.07,[0,-1]);guongTuong(2,1.52,2.38,1.1,2.0,2.613,1,[1.4,2.6,4.8,4.1]);wc(g,3.05,y,2.615,0);BS(2,'glass',3.69,0,2.612,3.7,2.05,3.4);BS(2,'green',4.768,0,2.612,4.78,2.6,4.088);BS(2,'steel',4.72,1.0,3.3,4.75,2.15,3.33);BS(2,'steel',4.45,2.13,3.18,4.75,2.15,3.45);BS(2,'black',4.66,1.2,2.75,4.768,1.215,3.05);
-  // kệ treo và thanh khăn trên vách dài đối diện bồn cầu
-  for(const h of [1.35,1.75])BS(2,'oak',2.6,h,3.95,3.4,h+.02,4.086);for(const [x,h,mt] of [[2.75,1.37,'sage'],[3.2,1.37,'linen'],[2.95,1.77,'terra']])C('f2hi',mt,x,y+h,4.02,.13,.045,.045);BS(2,'steel',2.65,1.1,4.02,3.35,1.115,4.035);NOC=true;BS(2,'linen',2.8,.6,4.012,3.15,1.12,4.043);NOC=false;
-  for(const x of [1.95,3.05,4.25])C('f2hi','lamp',x,y+3.05,3.35,.03,.12,.12,30);
+   tuKinh(g,tr(4.79,y,4.84,0,Math.PI),2.2,.58,2.5,3);BS(2,'white',2.59,2.5,4.28,4.79,H2,4.85);ban(g,tr(.21,y,N+.7,0,Math.PI/2),1.4,.58);ghe(g,1.12,y,N,-Math.PI/2);keSach(2,.21,.42,N-.7,N+.7,1.5,'z');
+   C('f2hi','lamp',2.3,y+3.04,N,.05,.24,.24,40);add('f2hi','brass',new T.TorusGeometry(.25,.014,8,48),tr(2.3,y+3.05,N,Math.PI/2));for(const x of [1.1,2.1])C('f2hi','lamp',x,y+3.06,4.1,.02,.1);
+   // tủ ngăn kéo thấp trên đường vào WC
+   B(g,'black',.24,y,3.0,.56,y+.08,4.2);B(g,'white',.21,y+.08,3.0,.6,y+.78,4.2);RB(g,'oak',.21,y+.78,2.98,.62,y+.81,4.22,.006);for(const z of [3.4,3.8])B(g,'black',.598,y+.1,z-.002,.603,y+.77,z+.002);for(const h of [.32,.55])B(g,'black',.598,y+h,3.0,.603,y+h+.004,4.2);
+   C(g,'ceramic',.42,y+.81,3.3,.24,.07,.05);fronds(g,.42,y+1.03,3.3,14,.4,.06,.2);C(g,'brass',.42,y+.81,3.95,.12,.05,.05);BS(2,'black',.21,1.3,3.25,.225,2.05,3.95);BS(2,'linen',.225,1.32,3.27,.229,2.03,3.93);BS(2,'sage',.229,1.45,3.37,.232,1.85,3.62);BS(2,'rust',.229,1.6,3.66,.232,1.92,3.83)}
+  ZM=null;
+  /* --- WC phòng ngủ trước, hộp kỹ thuật nằm trong lòng WC --- */
+  NOC=true;B(g,'wet',.2,y,4.95,1.55,y+.008,8.1);wall(2,'x',4.95,.012,.2,1.55,[[.76,1.5,0,2.2]],'wcwall');wall(2,'x',8.088,.012,.2,1.55,[],'wcwall');wall(2,'z',.208,.012,4.95,8.1,[],'wcwall');wall(2,'z',1.538,.012,4.95,8.1,[],'wcwall');NOC=false;
+  BS(2,'white',.2,0,6.25,.68,H2,6.85);NOC=true;wall(2,'x',6.238,.012,.2,.692,[],'wcwall');wall(2,'x',6.85,.012,.2,.692,[],'wcwall');wall(2,'z',.68,.012,6.238,6.862,[],'wcwall');NOC=false;
+  basin(g,.222,y,4.985,.66,5.53,[-1,0]);BS(2,'black',.22,1.1,5.0,.232,2.0,5.52);guong('f2hi',new T.PlaneGeometry(.49,.87),.234,y+1.55,5.26,Math.PI/2,[.24,4.96,1.54,8.08]);wc(g,.222,y,5.9,Math.PI/2);BS(2,'oak',.22,1.35,5.66,.36,1.37,6.2);C('f2hi','sage',.29,y+1.37,5.78,.13,.045,.045);C('f2hi','linen',.29,y+1.37,6.05,.1,.045,.045);
+  BS(2,'glass',.222,0,6.9,.86,2.05,6.91);BS(2,'metal',.855,0,6.892,.872,2.05,6.918);BS(2,'green',.222,0,8.074,1.536,2.6,8.086);BS(2,'steel',.85,1.0,8.03,.88,2.2,8.06);BS(2,'steel',.74,2.18,7.72,.99,2.2,8.06);BS(2,'steel',.79,1.05,8.0,.95,1.11,8.07);BS(2,'black',.222,1.2,7.3,.33,1.215,7.75);for(const [z,m,h] of [[7.4,'sage',.16],[7.52,'linen',.2],[7.64,'terra',.14]])C('f2hi',m,.28,y+1.215,z,h,.03,.03);
+  BS(2,'steel',1.47,1.45,6.1,1.485,1.465,6.75);NOC=true;BS(2,'linen',1.462,.85,6.25,1.493,1.47,6.6);NOC=false;BS(2,'grey',.692,2.6,6.42,.7,2.8,6.68);
+  for(const z of [5.5,6.55,7.5])C('f2hi','lamp',1.0,y+3.05,z,.03,.11,.11,30);
   ZM=E16[2];
   /* --- khu master: sàn, sơn ghi --- */ZM=z=>z<15?z+.5:z+1;
   TAG='M';NOC=true;B('f2lo','floorW',.2,y,7.7,4.8,y+.004,15.6);NOC=false;
-  for(const q of [[.2,0,7.7,1.2,3.1,7.709],[2.05,0,7.7,4.8,2.6,7.709],[1.2,2.2,7.7,2.05,3.1,7.709],[.2,0,9.591,2.8,3.1,9.6],[2.8,0,10.46,2.809,3.1,11.5],[2.8,2.2,9.6,2.809,3.1,10.46],[.208,0,7.7,.216,3.1,9.6],[4.784,0,7.7,4.793,3.1,15.6],[.2,0,11.491,2.85,3.1,11.5],[4.15,0,11.491,4.8,3.1,11.5],[2.85,2.4,11.491,4.15,3.1,11.5],[.2,0,11.6,2.85,3.1,11.609],[4.15,0,11.6,4.8,3.1,11.609],[2.85,2.4,11.6,4.15,3.1,11.609],[.208,0,15.06,.216,3.1,15.6],[.2,0,15.591,1.15,3.1,15.6],[3.85,0,15.591,4.8,3.1,15.6],[1.15,2.45,15.591,3.85,3.1,15.6]])son(...q);
+  for(const q of [[.2,0,7.7,1.7,3.1,7.709],[2.5,0,7.7,4.8,2.6,7.709],[1.7,2.2,7.7,2.5,3.1,7.709],[.2,0,9.591,2.8,3.1,9.6],[2.8,0,10.46,2.809,3.1,11.5],[2.8,2.2,9.6,2.809,3.1,10.46],[.208,0,7.7,.216,3.1,9.6],[4.784,0,7.7,4.793,3.1,15.6],[.2,0,11.491,2.85,3.1,11.5],[4.15,0,11.491,4.8,3.1,11.5],[2.85,2.4,11.491,4.15,3.1,11.5],[.2,0,11.6,2.85,3.1,11.609],[4.15,0,11.6,4.8,3.1,11.609],[2.85,2.4,11.6,4.15,3.1,11.609],[.208,0,15.06,.216,3.1,15.6],[.2,0,15.591,1.15,3.1,15.6],[3.85,0,15.591,4.8,3.1,15.6],[1.15,2.45,15.591,3.85,3.1,15.6]])son(...q);
   for(const [a,b,c,d] of [[2.845,2.865,0,2.4],[4.135,4.155,0,2.4],[2.845,4.155,2.385,2.405]])BS(2,'walnut',a,c,11.492,b,d,11.608);
   // phần trần và vách đầu giường nối thêm vì phòng sâu hơn 1 m
   ZM=null;for(const [a,b] of [[12.1,12.62],[16.06,16.6]])B('f2hi','ceil',.2,y+3.0,a,4.8,y+3.07,b);for(const [a,b] of [[12.11,12.625],[15.828,16.44]]){BS(2,'walnut',.216,0,a,.223,2.95,b);for(let z=a+.01;z<b-.025;z+=.048)BS(2,'oak',.223,0,z,.243,2.95,z+.028)}ZM=z=>z+1;
   for(const [a,w] of [[.8,.42],[3.78,.42]])for(let i=0;i<8;i++)BS(2,'curtain',a+w*i/8,.02,15.47+(i%2)*.03,a+w*(i+1)/8,2.95,15.51+(i%2)*.03);
   /* --- thay đồ --- */ZM=nua;
-  tuKinh(g,tr(2.32,y,7.715),1.83,.58,2.5,3);BS(2,'walnut',4.16,0,7.715,4.79,2.5,8.33);tuKinh(g,tr(4.79,y,8.34,0,-Math.PI/2),1.3,.58,2.5,2);tuKinh(g,tr(4.79,y,9.65,0,-Math.PI/2),1.82,.58,2.5,3);
+  tuKinh(g,tr(2.56,y,7.715),1.59,.58,2.5,3);BS(2,'walnut',4.16,0,7.715,4.79,2.5,8.33);tuKinh(g,tr(4.79,y,8.34,0,-Math.PI/2),1.3,.58,2.5,2);tuKinh(g,tr(4.79,y,9.65,0,-Math.PI/2),1.82,.58,2.5,3);
   // bàn trang điểm treo dài 1,5 m, gương tròn; gương đứng trên vách WC
   {const Z=8.75;BS(2,'wood',.216,0,7.95,.226,2.6,9.55);RB(g,'oak',.23,y+.72,Z-.75,.68,y+.76,Z+.75,.012);B(g,'cab',.24,y+.54,Z-.73,.65,y+.72,Z+.73);for(const z of [Z-.25,Z+.25])B(g,'metal',.649,y+.55,z-.003,.654,y+.71,z+.003);for(const z of [Z-.5,Z,Z+.5])S(g,'brass',.66,y+.63,z,.012);
    add(g,'lamp',new T.CylinderGeometry(.39,.39,.015,56),tr(.238,y+1.34,Z,0,0,Math.PI/2));add(g,'mirror',new T.CylinderGeometry(.365,.365,.02,56),tr(.245,y+1.34,Z,0,0,Math.PI/2));guong('f2lo',new T.CircleGeometry(.365,64),.2565,y+1.34,Z,Math.PI/2,[.26,7.7,4.8,9.6]);
@@ -1354,7 +1354,7 @@ ZM=null}VAR='';RAW=false;
    const [d0,h0]=at(.9),[d1,h1]=at(1);tri([o-.125,h0,d0],[o,h1,d1+.08],[o+.125,h0,d0]);
    const e=new T.BufferGeometry();e.setAttribute('position',new T.Float32BufferAttribute(P,3));e.computeVertexNormals();add('gio'+L+k,'gio',e,mx.clone())}};
  ac(1,'',1.5,4.9,Math.PI,3.5,.98);ac(1,'',.21,9.7,Math.PI/2,2.7,.98);
- RAW=true;ac(1,'E',.21,4.2,Math.PI/2,3.1,.74);ac(1,'E',4.79,9.87,-Math.PI/2,2.3,.8);ac(1,'E',2.55,13.59,Math.PI,1.6,.74);ac(2,'E',1.9,3.25,Math.PI,2.2,.8);ac(2,'E',3.5,12.11,0,2.6);RAW=false;
+ RAW=true;ac(1,'E',.21,4.2,Math.PI/2,3.1,.74);ac(1,'E',4.79,9.87,-Math.PI/2,2.3,.8);ac(1,'E',2.55,13.59,Math.PI,1.6,.74);ac(2,'E',1.95,4.85,Math.PI,3.2,.8);ac(2,'E',3.5,12.11,0,2.6);RAW=false;
  ac(2,'D',3.75,2.8,Math.PI,2.7);ac(2,'C',3.75,2.8,Math.PI,2.5);RAW=true;ac(2,'C',4.05,11.7,0,2.1,.8);ac(3,'C',4.05,4.49,Math.PI,2.3,.8);RAW=false;
  ac(2,'B',1.92,9.1,0,3.9,.8);ac(2,'B',4.2,9.1,0,3.9,.8);
  ac(2,'A',2.95,9.1,0,1.7,.8);ac(2,'A',2.8,11.9,0,2.0,.8);}
@@ -1446,31 +1446,31 @@ const V=[
 const VE={
  'toan-canh':{t:'Sân trước 6 m, nhà 16 m, vườn sau 9 m. Tầng 2 đua ra 2 m che nắng mưa cho hiên.'},
  'vuon-sau':{a:'5×9 m = 45 m²'},
- 'tang-1':{a:'5×16 m = 80 m²',t:'Phòng khách ở trước, thang ba vế áp tường trái, bụng thang trồng cây, bếp ăn, rồi phòng ngủ sát bếp. Phòng tắm và WC tách riêng ở góc sau, đi thẳng từ lối ra vườn vào. Lối riêng 1,2 m từ bếp ra vườn.'},
- 'tang-2':{a:'Khoảng 88 m² không tính ô thang',t:'Khu master 38 m² chiếm trọn nửa sau, nhìn ra vườn: phòng ngủ, phòng thay đồ và WC riêng. Phía trước là phòng ngủ nhỏ có ban công, WC chung mở ra sảnh. Lên hết thang là bước thẳng ra sảnh rộng 2,4 m, cửa master ngay bên trái.'},
+ 'tang-1':{a:'5×16 m = 80 m²',t:'Phòng khách ở trước, thang ba vế áp tường trái, bụng thang trồng cây, bếp ăn, rồi phòng ngủ sát bếp. WC có chỗ tắm ở góc sau, một cửa ngay cạnh cửa ra vườn. Lối riêng 1,2 m từ bếp ra vườn.'},
+ 'tang-2':{a:'Khoảng 88 m² không tính ô thang',t:'Khu master 38 m² chiếm trọn nửa sau, nhìn ra vườn: phòng ngủ, phòng thay đồ và WC riêng. Phía trước là phòng ngủ 25,5 m² có ban công và WC riêng. Lên hết thang là tới sảnh nhỏ giữa hai cửa phòng, cửa master ngay bên trái.'},
  'tang-3':{n:'Tầng 3',a:'Khoảng 36 m² có mái',t:'Không còn phòng ngủ. Phía trước là sân thượng có bộ ghế dưới mái, giữa nhà là góc giặt và sân phơi 16,5 m², phía vườn là phòng thờ nhỏ quay hướng Đông.'},
  'dh-1':{a:'Khách 18.000, bếp 12.000, phòng ngủ 9.000 BTU',t:'Mũi tên là hướng gió. Máy phòng ngủ thổi dọc lối đi cuối giường, không phả vào người nằm.'},
  'dh-2':{a:'Master 12.000, phòng trước 9.000 BTU',t:'Gió đi dọc lối đi cạnh giường, không phả thẳng vào người nằm.'},
  master:{a:'4,6×4,5 m = 20,7 m², cả khu 38 m²',t:'Nằm phía vườn, tránh nắng chiều và tiếng xe. Giữ nguyên tông ghi: vách đầu giường ốp tấm đá sáng, giường bọc nỉ, vách tivi đá, trần giật cấp có đèn hắt. Cửa lùa ra ban công.',p:[4.3,5.3,16.95],l:[1.5,4.35,19.0],r:[2.6,18.4,1.5,1.1]},
  'tivi-master':{p:[1.0,5.25,18.6],l:[4.7,4.85,18.6],r:[2.6,18.4,1.5,1.1]},
- 'con-1':{that:1,n:'Phòng ngủ trước tầng 2',a:'4,6×4 m = 18,2 m²',t:'Tông sáng: đầu giường 1,6 m tựa tường trái, bàn học đối diện ngay cạnh cửa ban công. Tủ áo 2,2 m chạy dọc vách WC. Hướng Tây nên cần rèm dày.',p:[.62,5.5,7.95],l:[3.5,4.2,5.55],r:[2.0,6.8,.4,.4]},
+ 'con-1':{that:1,n:'Phòng ngủ trước tầng 2',a:'4,6×5,55 m = 25,5 m²',t:'Khép kín, WC riêng ở cuối phòng. Giường 1,6 m tựa tường trái có táp hai bên, bàn học đối diện. Tủ áo 2,2 m ở vách sau, tủ ngăn kéo cạnh lối vào WC. Hướng Tây nên cần rèm dày.',p:[.95,5.55,9.5],l:[3.3,4.2,6.4],r:[2.0,8.2,.4,.8]},
  'ban-cong':{n:'Ban công trước tầng 2',r:[2.6,5.9,1.2,.9]},
  'ban-cong-sau':{n:'Ban công master',r:[2.6,18.4,1.2,1]},
  khach:{a:'4,6×4,9 m = 22,5 m²',t:'Sofa chữ L tựa tường trái, cạnh ngắn quay lưng về cầu thang. Tivi và dàn loa ở tường bên phải. Cửa kính lùa 4 cánh nhìn ra sân.',p:[1.15,1.9,9.55],l:[3.2,.95,6.3],r:[2.6,7.4,1.4,1.0]},
  'dan-loa':{p:[3.55,1.6,7.75],l:[.3,1.15,7.07],r:[2.6,7.1,1.6,1.3]},
  'vach-bep':{that:1,n:'Cửa kính bếp',a:'Mở rộng gần 2 m',t:'Hai cánh giữa lùa về hai bên, xếp chồng lên hai ô kính cố định, ray chìm phẳng sàn. Ngày thường để mở, chỉ kéo vào khi nấu. Vách bịt tới trần, cả ô thang nằm phía phòng khách, nên đóng cửa là mùi bếp không lên tầng.',p:[1.0,1.9,9.7],l:[2.75,1.2,14.0],r:[1.9,12.0,.5,.4]},
  bep:{a:'4,6×3 m = 13,8 m²',t:'Bếp chữ L ôm hai tường: từ ngoài vào là tủ đồ khô có hốc pha cà phê, cột lò nướng, bếp từ ở cánh dài, chậu rửa và máy rửa bát ở cánh ngang, tủ lạnh 2 cánh ở đầu hồi. Bàn 6 ghế quay ngang giữa chữ L. Bếp mở thẳng sang phòng khách. Máy hút mùi rộng 90 cm trên bếp 60 cm, ống đi trong tủ trên sang hộp kỹ thuật rồi xả lên mái. Nên chọn loại hút xả ra ngoài, từ 1.000 m³/h.',p:[4.6,2.05,13.35],l:[1.3,1.15,14.2],r:[2.2,13.9,.8,.5],i:9},
- 'wc-1':{that:1,a:'1,5×1,05 m',t:'Phòng WC riêng ở góc ngoài, cách phòng ngủ một phòng tắm nên không ám mùi. Có bồn cầu, chậu rửa tay nhỏ và ô thoáng trên cao mở ra vườn. Cửa mở ra lối đi nên khách dùng được.',p:[1.62,2.0,19.98],l:[.45,.95,20.35],r:[1.0,20.25,.3,.15],i:4.5},
+ 'wc-1':{that:1,a:'1,5×2,1 m = 3,2 m²',t:'WC và chỗ tắm thông nhau, một cửa cạnh cửa ra vườn. Bồn cầu nằm dưới ô thoáng mở ra vườn, xa phòng ngủ nên đỡ mùi. Chậu rửa ở giữa, chỗ tắm phía trong có vách kính.',p:[1.55,2.05,20.45],l:[.55,.95,19.35],r:[1.15,19.9,.25,.5],i:5},
  'tam-1':{that:1,a:'1,5×0,95 m',t:'Phòng tắm riêng, nằm sát vách phòng ngủ: sen đứng, vách kính, kệ đồ. Không có cửa sổ nên phải có quạt hút.',p:[1.62,2.0,19.5],l:[.45,.95,19.05],r:[1.2,19.25,.2,.15],i:4.5},
  'gieng-troi':{that:1,n:'Cầu thang',a:'18 bậc cao 18 cm, rộng 93 cm',t:'Ba vế, mỗi vế 5 bậc, hai chiếu nghỉ vuông 93 cm. Vế đầu đi ngang vào tường, vế giữa đi về phía sau, vế cuối vắt ngang ra sảnh tầng 2. Dưới chiếu nghỉ đầu là kệ gỗ có đèn, dưới chiếu nghỉ sau là tủ kho.',p:[1.0,1.95,6.9],l:[3.45,1.55,11.4],r:[2.0,9.0,.6,.6],i:8},
- 'thang-tum':{that:1,n:'Thang lên tầng 3',a:'18 bậc cao 18 cm',t:'Chồng đúng lên thang dưới, cùng kiểu ba vế và hai chiếu nghỉ. Ô thông tầng 1,25×1,25 m ở giữa đưa sáng từ mái kính xuống tầng 1.',p:[.75,Y2+1.75,9.95],l:[3.6,Y2+1.25,11.9],r:[1.5,11.5,.4,.9],y:Y2,i:7},
- 'thay-do':{a:'4,6×1,9 m và lối sang phòng ngủ, 12 m²',t:'Ba tủ áo cánh kính dài tổng 4,9 m, bàn trang điểm 1,5 m có gương tròn, gương đứng soi cả người. Lấy sáng từ giếng trời qua ô kính mờ phía trên tủ.',p:[4.0,5.35,14.35],l:[1.2,4.5,13.3],r:[2.6,13.8,1,.4],i:7},
+ 'thang-tum':{that:1,n:'Thang lên tầng 3',a:'18 bậc cao 18 cm',t:'Chồng đúng lên thang dưới, cùng kiểu ba vế và hai chiếu nghỉ. Ô thông tầng 1,25×1,25 m ở giữa đưa sáng từ mái kính xuống tầng 1.',p:[1.95,Y2+1.75,12.9],l:[3.5,Y2+1.3,10.6],r:[2.15,11.5,.25,.9],y:Y2,i:7},
+ 'thay-do':{a:'4,6×1,9 m và lối sang phòng ngủ, 12 m²',t:'Ba tủ áo cánh kính dài tổng 4,7 m, bàn trang điểm 1,5 m có gương tròn, gương đứng soi cả người. Lấy sáng từ giếng trời qua ô kính mờ phía trên tủ.',p:[4.0,5.35,14.35],l:[1.2,4.5,13.3],r:[2.6,13.8,1,.4],i:7},
  'wc-master':{a:'2,5×1,8 m = 4,5 m²',t:'Buồng tắm đứng 1×1,8 m có vách kính, lavabo rộng 90 cm, bồn cầu. Không có cửa sổ nên phải có quạt hút.',p:[2.55,5.35,14.85],l:[1.2,4.45,16.0],r:[1.5,15.5,.5,.4],i:5},
- 'tu-kho':{n:'Sảnh tầng 2',a:'Rộng 2,4 m',t:'Bỏ tủ kho nên sảnh thoáng, có tiền sảnh nhỏ dẫn vào phòng ngủ trước và WC chung, đầu kia là master. Hộp kỹ thuật ốp nan gỗ, bên cạnh là tủ thấp bằng mặt hộp.',p:[1.7,5.3,12.0],l:[.95,4.65,8.6],r:[1.6,10.3,.3,.7]},
- 'wc-chung':{a:'3,4×1,5 m = 5,1 m²',t:'Chạy ngang nhà, cửa ở vách bên, mở ra tiền sảnh chung với phòng ngủ trước. Buồng tắm 1,1×1,5 m có vách kính, bồn cầu, lavabo 90 cm. Không có cửa sổ nên phải có quạt hút.',p:[1.62,5.45,8.9],l:[3.7,4.3,7.95],r:[2.4,8.4,.5,.3]},
+ 'tu-kho':{that:1,n:'Sảnh tầng 2',a:'Rộng 0,96 m',t:'Sảnh gọn giữa thang và WC, hai đầu là cửa hai phòng ngủ. Lối đi rộng hơn vế thang nên khênh đồ vẫn qua được.',p:[2.3,Y2+1.75,10.2],l:[2.15,Y2+1.2,12.9],r:[2.15,11.5,.25,.9]},
+ 'wc-chung':{that:1,n:'WC phòng ngủ trước',a:'1,35×3,15 m = 4 m²',t:'Chỉ mở từ phòng ngủ trước. Từ cửa vào là lavabo, bồn cầu, rồi buồng tắm 1,35×1,2 m có vách kính. Hộp kỹ thuật nằm ngay trong WC nên ống ngắn. Không có cửa sổ nên phải có quạt hút.',p:[1.35,5.5,10.05],l:[.75,4.35,11.9],r:[1.1,11.0,.2,.6],i:5},
  'phong-tho':{a:'3,65×2,5 m = 9 m²',t:'Vừa đủ cho ban thờ thần linh. Ban thờ tựa vách đặc, quay hướng Đông nhìn thẳng ra cửa và vườn sau. Bên dưới là phòng master, không nằm trên WC.',p:[4.35,Y3+1.6,20.35],l:[2.3,Y3+1.15,18.2],r:[2.9,19.4,.6,.4]},
- 'ngu-1':{that:1,a:'3,3×2,4 m = 8 m²',t:'Nằm sát bếp, vuông vắn. Giường 1,45 m, tủ áo 1,5 m cuối giường. Cửa sổ lấy sáng qua khoang kính nhìn ra vườn. Phòng tắm ngay sau vách.',p:[2.75,2.05,16.3],l:[1.85,1.05,18.6],r:[2.4,17.0,.6,.4],i:8},
- 'loi-vuon':{that:1,a:'Lối đi 1,2 m, cuối lối rộng 3 m',t:'Đi từ bếp ra vườn không phải qua phòng ngủ. Cuối lối mở rộng, có vách kính nhìn ra vườn và cửa vào WC, phòng tắm, nên khách dùng chung được.',p:[4.6,1.95,18.85],l:[1.9,1.05,20.0],r:[4.1,18.2,.3,1.4]},
+ 'ngu-1':{that:1,a:'3,3×2,4 m = 8 m²',t:'Nằm sát bếp, vuông vắn. Giường 1,45 m, tủ áo 1,5 m cuối giường. Cửa sổ lấy sáng qua khoang kính nhìn ra vườn. Chỗ tắm ngay sau vách, bồn cầu ở phía xa.',p:[2.75,2.05,16.3],l:[1.85,1.05,18.6],r:[2.4,17.0,.6,.4],i:8},
+ 'loi-vuon':{that:1,a:'Lối đi 1,2 m, cuối lối rộng 3 m',t:'Đi từ bếp ra vườn không phải qua phòng ngủ. Cuối lối mở rộng, có vách kính nhìn ra vườn và cửa vào WC, nên khách dùng chung được.',p:[4.6,1.95,18.85],l:[1.9,1.05,20.0],r:[4.1,18.2,.3,1.4]},
  'san-thuong':{a:'4,6×6,1 m = 28 m²',t:'Khoảng ngoài trời thay cho phòng ngủ tầng 3. Bộ bàn ghế nằm trọn dưới mái che phía trước, phần sau để trống, có bồn hoa. Sau này cần thêm phòng thì xây được ở đây.'},
  'goc-giat':{a:'1,3×0,6 m',t:'Máy giặt, máy sấy chồng nhau và chậu giặt ngay đầu thang, có cửa ra sân phơi và sân thượng.',p:[2.0,Y3+1.65,10.4],l:[.4,Y3+.9,9.7],r:[1.6,9.7,.3,.4]},
  'giat-phoi':{n:'Sân phơi',a:'3,4×4,85 m = 16,5 m²',t:'Ba dây phơi dài 3 m, cách nhau hơn 1 m nên phơi được chăn ga. Để hở trời cho mau khô, khuất khỏi mặt đường, cửa ra ngay cạnh góc giặt.',p:[3.35,Y3+1.9,17.7],l:[1.4,Y3+.9,14.6],r:[1.9,15.3,.8,1.4]},
@@ -1513,11 +1513,11 @@ const LB={
  B:[[2.5,4.5,6.2,'Master','18 m²'],[3.5,4.5,9.4,'Thay đồ','5,2 m²'],[1.1,4.5,9.7,'WC master','5,1 m²'],[1.4,4.5,11.95,'WC chung','3,7 m²'],[1.3,4.5,18,'Con 1','13,5 m²'],[3.7,4.5,17.6,'Con 2','12,3 m²'],[2.5,4,21.4,'Ban công','5,5 m²']],
  A:[[2.5,4.5,6.2,'Master','18 m²'],[3.5,4.5,9.4,'Thay đồ','5,2 m²'],[1.1,4.5,9.7,'WC master','5,1 m²'],[1.4,4.5,11.95,'WC chung','3,7 m²'],[2,4.5,15.9,'Con 2','9,5 m²'],[2.5,4.5,19.2,'Con 1','14,7 m²'],[2.5,4,21.4,'Ban công','5,5 m²']],
  d:[[-.9,0,3,'6 m'],[-.9,0,13.5,'15 m'],[-.9,0,26,'10 m'],[2.5,0,-2.1,'5 m']]};LB.dE=[[-.9,0,3,'6 m'],[-.9,0,14,'16 m'],[-.9,0,26.5,'9 m'],[2.5,0,-2.1,'5 m']];LB.tB=LB.tA;Object.assign(LB,{
- E1:[[2.4,1.8,7.2,'Phòng khách','22,5 m²'],[3.6,1.9,11.4,'Cầu thang','',1],[2.0,1.4,14,'Bếp, ăn','13,8 m²'],[1.0,1.2,19.15,'Phòng tắm','1,4 m²',1],[1.0,1.2,20.5,'WC 1','1,6 m²',1],[1.9,1.2,17.3,'Phòng ngủ 1','8 m²',1],[4.2,1.2,17.8,'Lối ra vườn',''],[2.5,.5,1.4,'Sân ô tô','30 m²'],[2.5,.5,26,'Vườn','45 m²']],
- E2:[[3.4,4.2,3.7,'Ban công','5 m²'],[2.5,4.5,5.7,'Phòng ngủ trước','18,2 m²'],[3.1,4.5,8.4,'WC chung','5,1 m²'],[1.3,4.5,10.6,'Sảnh',''],[3.5,4.6,11.4,'Thang',''],[2.6,4.5,13.7,'Thay đồ','12 m²'],[1.4,4.5,15.6,'WC master','4,5 m²'],[2.5,4.5,18.6,'Master','20,7 m²'],[2.5,4,21.4,'Ban công','5,5 m²']],
+ E1:[[2.4,1.8,7.2,'Phòng khách','22,5 m²'],[3.6,1.9,11.4,'Cầu thang','',1],[2.0,1.4,14,'Bếp, ăn','13,8 m²'],[1.0,1.2,19.8,'WC 1','3,2 m²',1],[1.9,1.2,17.3,'Phòng ngủ 1','8 m²',1],[4.2,1.2,17.8,'Lối ra vườn',''],[2.5,.5,1.4,'Sân ô tô','30 m²'],[2.5,.5,26,'Vườn','45 m²']],
+ E2:[[3.4,4.2,3.7,'Ban công','5 m²'],[2.5,4.5,6.9,'Phòng ngủ trước','25,5 m²',1],[.85,4.5,10.9,'WC trước','4 m²',1],[3.5,4.6,11.7,'Thang',''],[2.6,4.5,13.7,'Thay đồ','12 m²'],[1.4,4.5,15.6,'WC master','4,5 m²'],[2.5,4.5,18.6,'Master','20,7 m²'],[2.5,4,21.4,'Ban công','5,5 m²']],
  E3:[[2.5,7.6,6.4,'Sân thượng','28 m²'],[.8,8.0,10.1,'Góc giặt',''],[3.5,7.8,11.4,'Thang',''],[1.9,7.6,15.6,'Sân phơi','16,5 m²'],[.6,7.6,18.6,'Kho','2,1 m²'],[2.9,7.6,19.6,'Phòng thờ','9 m²'],[2.5,7.4,21.4,'Ban công','5,5 m²']],
  hE1:[[.5,3.45,8.9,'Khách','18.000 BTU'],[4.3,3.45,14.3,'Bếp','12.000 BTU'],[2.6,3.45,18.5,'Phòng ngủ 1','9.000 BTU',1]],
- hE2:[[1.9,6.95,7.7,'Phòng trước','9.000 BTU'],[3.5,6.95,16.7,'Master','12.000 BTU']]
+ hE2:[[1.9,6.95,8.1,'Phòng trước','9.000 BTU'],[3.5,6.95,16.7,'Master','12.000 BTU']]
 });
 for(const k in LB)if(/^h?E[123]$/.test(k))for(const l of LB[k])if(l[3]!='Sân ô tô'&&!l[5])l[2]=l[3]=='Vườn'?26.5:E16[+k.slice(-1)](l[2]-5)+5;
 // góc nhìn và nhãn trong nhà ghi theo lúc nhà cách đường 5 m: dời theo HZ
@@ -1539,7 +1539,7 @@ canvas.addEventListener('pointermove',e=>{if(!tp.has(e.pointerId))return;tp.set(
 for(const k of ['pointerup','pointercancel'])canvas.addEventListener(k,e=>{tp.delete(e.pointerId);pinch=null});
 for(const k of ['gesturestart','gesturechange'])document.addEventListener(k,e=>{if(canvas.parentElement.contains(e.target))e.preventDefault()},{passive:false});ctl.addEventListener('change',dirty);
 // nhãn tên phòng: chữ -> góc nhìn. Nhãn không chặn chuột nên kéo xoay bắt đầu trên nhãn vẫn được
-const DI={'Phòng khách':'khach','Khách':'khach','Bếp, ăn':'bep','Bếp':'bep','WC 1':'wc-1','Giếng trời':'gieng-troi','Sân ô tô':'mat-tien','Vườn':'vuon-sau','Hộp KT':'hop-kt','Master':'master','Thay đồ':'thay-do','WC master':'wc-master','WC chung':'wc-chung','Tủ kho':'tu-kho','Phòng ngủ sau':'con-1','Phòng sau':'con-1','Con 1':'con-1','Con 2':'con-2','Phòng ngủ':'con-2','Phòng thờ':'phong-tho','Sân phơi':'giat-phoi','Góc giặt':'goc-giat','Kho':'kho-3','Sân giặt phơi':'giat-phoi','Dàn nóng':'dan-nong','Phòng ngủ 1':'ngu-1','Lối ra vườn':'loi-vuon','Phòng ngủ trước':'con-1','Phòng trước':'con-1','Sân thượng':'san-thuong','Vườn thang':'gieng-troi','Thang ':'thang-tum','Sảnh':'tu-kho','Cửa kính':'vach-bep','Cầu thang':'gieng-troi','Phòng tắm':'tam-1'};
+const DI={'Phòng khách':'khach','Khách':'khach','Bếp, ăn':'bep','Bếp':'bep','WC 1':'wc-1','Giếng trời':'gieng-troi','Sân ô tô':'mat-tien','Vườn':'vuon-sau','Hộp KT':'hop-kt','Master':'master','Thay đồ':'thay-do','WC master':'wc-master','WC chung':'wc-chung','Tủ kho':'tu-kho','Phòng ngủ sau':'con-1','Phòng sau':'con-1','Con 1':'con-1','Con 2':'con-2','Phòng ngủ':'con-2','Phòng thờ':'phong-tho','Sân phơi':'giat-phoi','Góc giặt':'goc-giat','Kho':'kho-3','Sân giặt phơi':'giat-phoi','Dàn nóng':'dan-nong','Phòng ngủ 1':'ngu-1','WC trước':'wc-chung','Lối ra vườn':'loi-vuon','Phòng ngủ trước':'con-1','Phòng trước':'con-1','Sân thượng':'san-thuong','Vườn thang':'gieng-troi','Thang ':'thang-tum','Sảnh':'tu-kho','Cửa kính':'vach-bep','Cầu thang':'gieng-troi','Phòng tắm':'tam-1'};
 const nhanToi=(k,a,z)=>a=='Thang'?k=='f1'?'gam-thang':'thang-tum':a=='Ban công'?k=='f3'?z<10?'ban-cong-3':'ban-cong-sau-3':z<10?'ban-cong':'ban-cong-sau':DI[a];
 const trung=e=>{if(walk||!labs.length)return null;const c=canvas.getBoundingClientRect(),d=e.pointerType=='touch'?9:2;let g=null,m=1e9;for(const l of labs){if(!l.id)continue;const q=l.e.getBoundingClientRect(),x=e.clientX,y=e.clientY;if(x<q.left-d||x>q.right+d||y<q.top-d||y>q.bottom+d)continue;const k=Math.hypot(x-(q.left+q.right)/2,y-(q.top+q.bottom)/2);if(k<m){m=k;g=l}}return g};
 const sang=l=>{for(const q of labs)q.e.classList.toggle('on',q===l);canvas.style.cursor=l?'pointer':''};let nhan=null;
@@ -1549,7 +1549,7 @@ canvas.addEventListener('pointerleave',()=>sang(null));canvas.addEventListener('
 canvas.addEventListener('pointerup',e=>{const q=nhan;nhan=null;if(!q?.l||e.timeStamp-q.t>600||!labs.includes(q.l))return;sang(null);show(q.l.id);history.replaceState(null,'','#'+q.l.id)});
 function labels(k,dh){$('labels').replaceChildren();labs=(k?[...LB[plan=='E'?(dh?'hE':'E')+k[1]:dh?'h'+k:k].map(l=>[...l]),...(plan!='E'&&(k=='f2'||k=='f3')?LB[k=='f3'?'t'+plan:dh?'h'+plan:plan]:[]),...LB[plan=='E'?'dE':'d'].map(l=>[...l,null])]:[]).map(([x,y,z,a,b])=>{const e=document.createElement('div');if(b===null){e.className='dim';e.textContent=a}else{const s=document.createElement('b');s.textContent=a;const q=document.createElement('span');q.textContent=b;if(b.includes('m²'))q.className='m2';e.append(s,q)}$('labels').append(e);return{e,id:b===null?null:nhanToi(k,a,z),v:new T.Vector3(x,y,z)}})}
 // góc nhìn chỉ có ở một số phương án thì chuyển sang chỗ tương ứng
-const DOI={E:{'vach-bep':'bep','con-2':'ngu-1','trang-diem':'thay-do','tu-ao':'thay-do','guong-chinh':'thay-do',guong:'thay-do','goc-thang':'gieng-troi','gam-thang':'gieng-troi','goc-tum':'thang-tum','ban-cong-3':'san-thuong'},khac:{'ngu-1':'tang-1','loi-vuon':'tang-1','tam-1':'tang-1','san-thuong':'tang-3'}};
+const DOI={E:{'tam-1':'wc-1','vach-bep':'bep','con-2':'ngu-1','trang-diem':'thay-do','tu-ao':'thay-do','guong-chinh':'thay-do',guong:'thay-do','goc-thang':'gieng-troi','gam-thang':'gieng-troi','goc-tum':'thang-tum','ban-cong-3':'san-thuong'},khac:{'ngu-1':'tang-1','loi-vuon':'tang-1','tam-1':'tang-1','san-thuong':'tang-3'}};
 const theo=v=>({...v,...(plan=='E'?v.C:0),...v[plan]});
 function show(id,jump,keep){doiTong();id=DOI[plan=='E'?'E':'khac'][id]||id;if(walk&&!keep)leaveWalk();const v0=V.find(q=>q&&q.id===id)||V[0],v={...theo(v0),...(mt=='2'?v0.M2:0)},was=cur;cur=v;if(was?.id!==v.id)zf=1;for(const k in G)if(k.includes('~'))G[k].visible=k.endsWith('~'+mt);$('mtien').hidden=!['toan-canh','mat-tien','ban-cong','ban-cong-3'].includes(v.id);for(const k of '12')$('mt-'+k).setAttribute('aria-pressed',k==mt);const f1=v.m=='f1',f2=v.m=='f2',f3=v.m=='f3',on=(k,b)=>G[k].visible=!!b;
  on('f1hi',!f1);on('cap1',f1);on('slab2',!f1);on('f2lo',!f1);on('oDlo',toi);on('oDhi',toi);on('mdlo',toi&&!f1);on('mdhi',toi&&!f1&&!f2);$('tong').hidden=!['master','tivi-master','trang-diem','tu-ao','guong-chinh','guong','ban-cong','thay-do','wc-master'].includes(v.id);$('tong-sang').setAttribute('aria-pressed',!toi);$('tong-toi').setAttribute('aria-pressed',toi);on('f2hi',!f1&&!f2);on('cap2',f2);for(const k of 'AB'){const s=k==plan;on('f2'+k+'lo',!f1&&s);on('f2'+k+'hi',!f1&&!f2&&s);on('cap2'+k,f2&&s);$('opt-'+k).setAttribute('aria-pressed',s)}$('opt').hidden=!['tang-1','dh-1','ngu-1','loi-vuon','san-thuong','tang-2','tang-3','dh-2','con-1','con-2','vuon-sau','phong-tho','giat-phoi','wc-chung'].includes(v.id);on('roof',!f1&&!f2);on('f3lo',!f1&&!f2);on('f3hi',!f1&&!f2&&!f3);on('r3',!f1&&!f2&&!f3);on('cap3',f3);on('ac1',!f1&&!f2||v.dh&&f1);on('ac2',!f1&&(!f2||v.dh));on('gio1',!!v.dh&&f1);on('gio2',!!v.dh&&f2);for(const k of 'AB'){on('ac2'+k,!f1&&(!f2||v.dh)&&k==plan);on('gio2'+k,!!v.dh&&f2&&k==plan)}on('dOhi',!f1);for(const k of 'CD'){const s=k=='C'?plan=='C':plan=='A'||plan=='B';on('f2'+k+'lo',!f1&&s);on('f2'+k+'hi',!f1&&!f2&&s);on('cap2'+k,f2&&s);on('md'+k+'lo',toi&&!f1&&s);on('md'+k+'hi',toi&&!f1&&!f2&&s);on('f3'+k+'lo',!f1&&!f2&&s);on('f3'+k+'hi',!f1&&!f2&&!f3&&s);on('r3'+k,!f1&&!f2&&!f3&&s);on('cap3'+k,f3&&s);on('ac2'+k,!f1&&(!f2||v.dh)&&s);on('gio2'+k,!!v.dh&&f2&&s)}for(const k of 'OEQMN'){const s=k=='O'?plan!='E':k=='E'||k=='N'?plan=='E':k=='M'?plan=='C':plan=='C'||plan=='E',a=!f1&&s,b=a&&!f2,c=b&&!f3;on('f1'+k+'lo',s);on('f1'+k+'hi',a);on('cap1'+k,f1&&s);on('slab2'+k,a);on('f2'+k+'lo',a);on('f2'+k+'hi',b);on('cap2'+k,f2&&s);on('roof'+k,b);on('f3'+k+'lo',b);on('f3'+k+'hi',c);on('cap3'+k,f3&&s);on('r3'+k,c);on('md'+k+'lo',toi&&a);on('md'+k+'hi',toi&&b)}
@@ -1607,8 +1607,8 @@ const near=(x,z,f)=>{let b=null,d=1e9;for(const s of reach()){const q=(s[0]-x)**
 // đang đứng ở phòng nào: [tên, id góc nhìn để lấy đèn] hoặc [tên] nếu ngoài trời
 function where(x,z,f){const h=z-HZ,k=h-LOI;
  if(plan=='E'&&h>=-2&&(f>2||h>=0&&h<=16)){const v=bacE(x,h);if(v!==undefined&&!(f<.5&&x<3.9))return['Cầu thang','thang-tum'];
-  if(f<2)return h<4.95?['Phòng khách','khach']:h<8.12?['Sảnh thang','gieng-troi']:h<11.15?['Bếp và ăn','bep']:x>3.55||h>13.65&&x>1.75?['Lối ra vườn','loi-vuon']:h>13.65?h<14.7?['Phòng tắm tầng 1','tam-1']:['WC tầng 1','wc-1']:['Phòng ngủ tầng 1','ngu-1'];
-  if(f<5.6)return h<-.75?['Ban công trước tầng 2']:h>16.65?['Ban công master','ban-cong-sau']:h>12.05?['Phòng master','master']:h>8.15?h>10.15&&x<2.75?['WC master','wc-master']:['Phòng thay đồ','thay-do']:h>4.9?['Sảnh tầng 2','thang-tum']:h>3.3?x>1.35?['WC chung tầng 2','wc-chung']:['Sảnh tầng 2','tu-kho']:['Phòng ngủ trước tầng 2','con-1'];
+  if(f<2)return h<4.95?['Phòng khách','khach']:h<8.12?['Sảnh thang','gieng-troi']:h<11.15?['Bếp và ăn','bep']:x>3.55||h>13.65&&x>1.75?['Lối ra vườn','loi-vuon']:h>13.65?['WC tầng 1','wc-1']:['Phòng ngủ tầng 1','ngu-1'];
+  if(f<5.6)return h<-.75?['Ban công trước tầng 2']:h>16.65?['Ban công master','ban-cong-sau']:h>12.05?['Phòng master','master']:h>8.15?h>10.15&&x<2.75?['WC master','wc-master']:['Phòng thay đồ','thay-do']:h>4.9?x<1.6?['WC phòng ngủ trước','wc-chung']:['Sảnh tầng 2','thang-tum']:['Phòng ngủ trước tầng 2','con-1'];
   return h<4.65?['Sân thượng','san-thuong']:h>16.7?['Ban công sau tầng 3']:h>14.05?x<1.1?['Kho tầng 3','kho-3']:['Phòng thờ','phong-tho']:h>9.1&&x<3.65?['Sân phơi','giat-phoi']:h<8.15?['Góc giặt','goc-giat']:['Sảnh tầng 3','sanh-tum']}
  if(f<2)return h<0?['Sân trước']:h>15?['Vườn sau']:x<2.7&&k>4.95&&k<7.25?['WC tầng 1','wc-1']:k>9.07?['Bếp và ăn','bep']:k<4.4?['Phòng khách','khach']:['Sảnh thang','vach-bep'];
  if(plan=='C'&&f>2){if(f<5.6){if(h>-.75&&h<2.85)return['Phòng master','master'];if(h>=2.85&&h<5.45)return['Phòng thay đồ','thay-do'];if(h>5&&h<7.75&&x<2.7)return['WC master','wc-master'];if(h>15.65)return['Ban công sau'];if(h>9.3)return h>11.65?['Phòng ngủ sau tầng 2','con-1']:x<2.45?['WC chung tầng 2','wc-chung']:['Sảnh tầng 2','tu-kho']}
